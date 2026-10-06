@@ -4,27 +4,31 @@ Static audit snapshot: 2026-10-06. No maintainer Windows runtime result is claim
 
 ## Verified Compatible (Static)
 
-- Repository `mod/` matches the captured installed Workshop payload.
+- Before restoration, repository `mod/` matched the captured installed Workshop payload; the immutable snapshot preserves that evidence.
 - All vanilla IDs referenced by the current trade catalog are present in captured current game data.
 - Core dependencies `barman`, `wolf`, and `armor_loner_cyclops` are present.
 - Steam hosted the `v1.1.0` payload and its public description/catalog at capture time.
+- The current API defines `TraderAddItem` faction levels against the trader's faction, and the current faction identifier is `Loners`.
+- `TraderCreate` defaults to faction `All Friend`; copying `barman` copies NPC data, not the separately created trader.
 
-## Verified Incompatible
+## Compatibility Restoration Changes
 
-None established by available static evidence.
+- Added the documented `NpcCreate` step before copying `barman`.
+- Assigned `LM_trader` to `Loners`, restoring the intended reputation model for all existing gates without changing quantities or thresholds.
 
 ## Suspicious / Needs Investigation
 
 - `meta.ini` lacks `workshop_id`; multiple historical users reported the mod not appearing in the mod list.
 - Users reported inability to interact; the Workshop advises file verification, but causality is unproven.
 - A reported `s_numbers` sprite crash was attributed by the author to another mod, likely Floating Damage; reproduce the exact load order.
-- Generic custom IDs and global vanilla price mutations create collision risk.
+- `TraderSetMoney("LM_trader", true)` is retained from the published payload. The API describes `money` as a `Real` amount while its official example also passes `true`; coercion and actual purchasing capacity require runtime verification.
+- Generic custom IDs and global vanilla price mutations create collision risk. Existing published IDs remain unchanged because current documentation does not establish that renaming them is persistence-safe.
 - Spawning on every `enter_hub` event has no explicit duplicate guard.
 
 ## Windows Runtime Test Required
 
 - Workshop discovery and local discovery on a clean current installation.
-- Merchant spawn position, single-instance behavior, interaction, sprite, dialogue, trade pages, money, and reputation gates.
+- Merchant spawn position, single-instance behavior, interaction, sprite, dialogue, trade pages, trader money, Loner reputation gain, and every reputation gate.
 - Quest acceptance/completion and save/load behavior.
 - Every catalog category, especially content added after release and the AA-12 drum magazine.
 - Clean load plus combinations with Floating Damage and other trader/NPC mods.

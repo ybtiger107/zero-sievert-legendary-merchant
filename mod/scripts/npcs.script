@@ -29,8 +29,8 @@ SpeakerAddQuest("LM_speaker","q1")
 
 
 --NPC Creation
+NpcCreate("LM")
 NpcCopy("LM","barman")
---NpcCreate("LM")
 
 
 SpriteLoad("s_hunter_cyclops_idle","npcs/s_hunter_cyclops_idle.png",2,false,8,8)
@@ -38,6 +38,7 @@ NpcSetSpriteIdle("LM","s_hunter_cyclops_idle")
 
 NpcSetSpeaker("LM","LM_speaker")
 TraderCreate("LM_trader")
+TraderSetFaction("LM_trader","Loners")
 NpcSetTraderId("LM","LM_trader")
 TraderSetFormatPages("LM_trader",true)
 TraderSetMoney("LM_trader",true)

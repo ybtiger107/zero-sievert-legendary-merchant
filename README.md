@@ -38,11 +38,11 @@ Players meet an exceptional retired hunter near the Conductor, build Loner reput
 
 ## Balance and Progression
 
-The historical promise is “more reasonable and balanced prices,” not universally cheap items. Current reputation gates range from zero for a basic consumable to 1,000 for exceptional items. Several event-item base values are deliberately adjusted. Exact stock, quantities, prices, and gates may be retuned while preserving meaningful progression.
+The historical promise is “more reasonable and balanced prices,” not universally cheap items. Current reputation gates range from zero for a basic consumable to 1,000 for exceptional items. Several event-item base values are deliberately adjusted. Compatibility restoration preserves the published stock quantities and reputation gates.
 
 ## Current Implementation Summary
 
-The mod copies the vanilla Barman NPC, applies a custom sprite and dialogue, creates `LM_trader`, populates its stock, and spawns `LM` from the `enter_hub` hook. See [docs/implementation.md](docs/implementation.md).
+The mod creates an NPC, copies the vanilla Barman NPC data, applies a custom sprite and dialogue, creates a Loner-linked `LM_trader`, populates its stock, and spawns `LM` from the `enter_hub` hook. See [docs/implementation.md](docs/implementation.md).
 
 ## Known Limitations
 
@@ -53,7 +53,7 @@ The mod copies the vanilla Barman NPC, applies a custom sprite and dialogue, cre
 
 ## Compatibility
 
-Static inspection confirms the published payload matches this repository and all currently referenced vanilla catalog IDs exist in the captured current game data. A user reported success on ZERO Sievert 1.2.70, but that is not a maintainer Windows runtime verification. See [docs/compatibility.md](docs/compatibility.md).
+Static inspection confirms all currently referenced vanilla catalog IDs exist in the captured current game data. The restoration also gives the custom trader the documented Loner faction and uses the documented NPC creation sequence. A user reported success on ZERO Sievert 1.2.70, but that is not a maintainer Windows runtime verification. See [docs/compatibility.md](docs/compatibility.md).
 
 ## Current Milestone
 
