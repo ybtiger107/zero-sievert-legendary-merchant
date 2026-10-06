@@ -1,0 +1,47 @@
+# Compatibility Audit
+
+Static audit snapshot: 2026-10-06. No maintainer Windows runtime result is claimed.
+
+## Verified Compatible (Static)
+
+- Repository `mod/` matches the captured installed Workshop payload.
+- All vanilla IDs referenced by the current trade catalog are present in captured current game data.
+- Core dependencies `barman`, `wolf`, and `armor_loner_cyclops` are present.
+- Steam hosted the `v1.1.0` payload and its public description/catalog at capture time.
+
+## Verified Incompatible
+
+None established by available static evidence.
+
+## Suspicious / Needs Investigation
+
+- `meta.ini` lacks `workshop_id`; multiple historical users reported the mod not appearing in the mod list.
+- Users reported inability to interact; the Workshop advises file verification, but causality is unproven.
+- A reported `s_numbers` sprite crash was attributed by the author to another mod, likely Floating Damage; reproduce the exact load order.
+- Generic custom IDs and global vanilla price mutations create collision risk.
+- Spawning on every `enter_hub` event has no explicit duplicate guard.
+
+## Windows Runtime Test Required
+
+- Workshop discovery and local discovery on a clean current installation.
+- Merchant spawn position, single-instance behavior, interaction, sprite, dialogue, trade pages, money, and reputation gates.
+- Quest acceptance/completion and save/load behavior.
+- Every catalog category, especially content added after release and the AA-12 drum magazine.
+- Clean load plus combinations with Floating Damage and other trader/NPC mods.
+
+## Cross-Mod Compatibility Risks
+
+- Global IDs: `LM`, `LM_speaker`, `LM_trader`, `q1`.
+- Shared `enter_hub` hook and hub coordinates.
+- Global price changes to five vanilla items.
+- Copied Barman behavior and shared vanilla catalog IDs.
+
+## Content / Update Debt
+
+- Review requests for new medkits, boss weapons, grenades, ammunition, magazines, flashlight, and ghillie equipment as feature decisions—not compatibility fixes.
+- Reconcile the Workshop claim of an AA-12 drum magazine with the exact current catalog entry and in-game label.
+- Record the tested ZERO Sievert build after Windows validation.
+
+## External Runtime Evidence
+
+A user comment dated 2026-06-04 PDT reported the mod working on ZERO Sievert 1.2.70. This is useful evidence but not a controlled maintainer test.
