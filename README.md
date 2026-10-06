@@ -26,7 +26,6 @@ Players meet an exceptional retired hunter near the Conductor, build Loner reput
 - Custom merchant NPC, dialogue, sprite, and trader inventory.
 - Large catalog of keys, armor, backpacks, ammunition, weapons, magazines, attachments, and grenades.
 - Reputation requirements per item and selected value adjustments.
-- A small introductory kill quest exists in the published implementation.
 
 ## Core Invariants
 
@@ -49,7 +48,6 @@ The mod creates an NPC, copies the vanilla Barman NPC data, applies a custom spr
 - The independent merchant faction mentioned historically remains unimplemented; Loner reputation is used.
 - The catalog requires manual maintenance as vanilla content changes.
 - Public reports include the mod not appearing, inability to interact, and a cross-mod `s_numbers` sprite error; causes are not fully established.
-- The current quest content is minimal and uses a generic internal ID.
 
 ## Compatibility
 

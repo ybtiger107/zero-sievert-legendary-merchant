@@ -6,7 +6,7 @@ Static audit snapshot: 2026-10-06. No maintainer Windows runtime result is claim
 
 - Before restoration, repository `mod/` matched the captured installed Workshop payload; the immutable snapshot preserves that evidence.
 - All vanilla IDs referenced by the current trade catalog are present in captured current game data.
-- Core dependencies `barman`, `wolf`, and `armor_loner_cyclops` are present.
+- Core dependencies `barman` and `armor_loner_cyclops` are present.
 - Steam hosted the `v1.1.0` payload and its public description/catalog at capture time.
 - The current API defines `TraderAddItem` faction levels against the trader's faction, and the current faction identifier is `Loners`.
 - `TraderCreate` defaults to faction `All Friend`; copying `barman` copies NPC data, not the separately created trader.
@@ -15,6 +15,7 @@ Static audit snapshot: 2026-10-06. No maintainer Windows runtime result is claim
 
 - Added the documented `NpcCreate` step before copying `barman`.
 - Assigned `LM_trader` to `Loners`, restoring the intended reputation model for all existing gates without changing quantities or thresholds.
+- Removed orphaned `q1`; it had no name, description, reward, trade requirement, or reference outside its speaker attachment.
 
 ## Suspicious / Needs Investigation
 
@@ -29,13 +30,13 @@ Static audit snapshot: 2026-10-06. No maintainer Windows runtime result is claim
 
 - Workshop discovery and local discovery on a clean current installation.
 - Merchant spawn position, single-instance behavior, interaction, sprite, dialogue, trade pages, trader money, Loner reputation gain, and every reputation gate.
-- Quest acceptance/completion and save/load behavior.
+- Save/load behavior, including saves that had accepted the removed orphan quest.
 - Every catalog category, especially content added after release and the AA-12 drum magazine.
 - Clean load plus combinations with Floating Damage and other trader/NPC mods.
 
 ## Cross-Mod Compatibility Risks
 
-- Global IDs: `LM`, `LM_speaker`, `LM_trader`, `q1`.
+- Global IDs: `LM`, `LM_speaker`, `LM_trader`.
 - Shared `enter_hub` hook and hub coordinates.
 - Global price changes to five vanilla items.
 - Copied Barman behavior and shared vanilla catalog IDs.

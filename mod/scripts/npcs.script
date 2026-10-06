@@ -14,20 +14,6 @@ SpeakerAddQuestion(
     "I've dealt with many cases with Barman. Depending on how Loner sees you, the items I can give you will vary. If you complete quests and buy or sell items to Barman or me, your reputation will naturally increase. And by the way, I like blue cigarettes..."
 )
 
-QuestCreate("q1")
-QuestAddObjective(
-    "q1",
-    QuestObjectiveTypeKill(
-        1,
-        "wolf",
-        map_FOREST,
-        ["wolf"],
-        0,
-        ""
-));
-SpeakerAddQuest("LM_speaker","q1")
-
-
 --NPC Creation
 NpcCreate("LM")
 NpcCopy("LM","barman")
