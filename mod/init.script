@@ -1,0 +1,16 @@
+-- Create Legendary Merchant
+ScriptExecute("scripts/npcs.script");
+
+-- Create Legendary Merchant trades
+ScriptExecute("scripts/trades.script");
+
+-- Create Legendary Merchant quests
+ScriptExecute("scripts/quests.script");
+
+
+-- Hub Changes
+EventAssignFunction("enter_hub",func() {
+	NpcSpawn("LM",720,1290)
+	NpcSetSpeaker("LM","LM_speaker");
+	NpcSetTraderId("LM","LM_trader");
+});
