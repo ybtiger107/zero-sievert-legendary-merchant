@@ -57,7 +57,7 @@ All referenced vanilla item IDs were found in the captured current static game d
 
 ## Legacy / Workaround Mechanisms
 
-- `NpcCreate("LM")` precedes the documented `NpcCopy("LM", "barman")` sequence. The published payload had this exact call commented out (`--NpcCreate("LM")`), so the author may have disabled it on purpose; the reason is unknown. Interaction must be verified at runtime; the copy supplies vanilla NPC behavior but not the separately created trader configuration.
+- `NpcCopy("LM", "barman")` creates `LM` from the Barman definition. Mod API 3 requires the destination ID to be new, so `NpcCreate("LM")` must not precede it. The published payload had that call commented out; restoring it in `adefc59` was a regression, removed on 2026-10-28. The copy resets the speaker to `no_speaker` and does not include the separately created trader, so the speaker and trader are assigned afterwards.
 - `TraderSetMoney("LM_trader", true)` retains the published value because the current API documentation describes a `Real` amount but also uses `true` in its official example; the runtime coercion is unresolved.
 - The Workshop troubleshooting advice recommends Steam file verification or reinstall for missing/corrupt files; that advice is historical, not a proven code fix.
 
