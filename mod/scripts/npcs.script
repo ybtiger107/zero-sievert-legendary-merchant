@@ -15,7 +15,6 @@ SpeakerAddQuestion(
 )
 
 --NPC Creation
-NpcCreate("LM")
 NpcCopy("LM","barman")
 
 
