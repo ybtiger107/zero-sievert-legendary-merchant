@@ -9,7 +9,7 @@ This describes the compatibility-restored implementation in `mod/`. The immutabl
 - `mod/scripts/trades.script`: stock, reputation gates, quantities, and selected global item-value changes.
 - `mod/scripts/quests.script`: currently a placeholder (`--none`).
 - `mod/npcs/s_hunter_cyclops_idle.png`: custom idle sprite.
-- `mod/meta.ini`: published version `v1.1.0`; it does not contain a Workshop ID.
+- `mod/meta.ini`: published version `v1.1.0`. `workshop_id=3472098846` was added on 2026-10-28; the published payload lacked it.
 
 ## Important Flows and Event Hooks
 
@@ -57,7 +57,7 @@ All referenced vanilla item IDs were found in the captured current static game d
 
 ## Legacy / Workaround Mechanisms
 
-- `NpcCreate("LM")` precedes the documented `NpcCopy("LM", "barman")` sequence; the copy supplies vanilla NPC behavior but not the separately created trader configuration.
+- `NpcCreate("LM")` precedes the documented `NpcCopy("LM", "barman")` sequence. The published payload had this exact call commented out (`--NpcCreate("LM")`), so the author may have disabled it on purpose; the reason is unknown. Interaction must be verified at runtime; the copy supplies vanilla NPC behavior but not the separately created trader configuration.
 - `TraderSetMoney("LM_trader", true)` retains the published value because the current API documentation describes a `Real` amount but also uses `true` in its official example; the runtime coercion is unresolved.
 - The Workshop troubleshooting advice recommends Steam file verification or reinstall for missing/corrupt files; that advice is historical, not a proven code fix.
 
@@ -65,5 +65,4 @@ All referenced vanilla item IDs were found in the captured current static game d
 
 - `quests.script` remains an empty placeholder.
 - Repeated hub entry relies on engine spawn semantics; duplicate handling is not explicit.
-- The `meta.ini` file omits `workshop_id` despite being the published payload.
 - Catalog maintenance is manual and tightly coupled to vanilla IDs.

@@ -51,7 +51,7 @@ The mod creates an NPC, copies the vanilla Barman NPC data, applies a custom spr
 
 ## Compatibility
 
-Static inspection confirms all currently referenced vanilla catalog IDs exist in the captured current game data. The restoration also gives the custom trader the documented Loner faction and uses the documented NPC creation sequence. A user reported success on ZERO Sievert 1.2.70, but that is not a maintainer Windows runtime verification. See [docs/compatibility.md](docs/compatibility.md).
+Static inspection confirms all 133 catalog item IDs exist in game build `25269476` (captured 2026-10-06; it predates the October 16 and 27 AI updates). The restoration also gives the custom trader the documented Loner faction and uses the documented NPC creation sequence. A user reported success on ZERO Sievert 1.2.70, but that is not a maintainer Windows runtime verification. See [docs/compatibility.md](docs/compatibility.md).
 
 ## Current Milestone
 
