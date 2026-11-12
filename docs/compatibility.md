@@ -73,3 +73,13 @@ Release readiness: not ready. The static corrections are complete and the payloa
 Upload metadata: `workshop_id=3472098846` is present. `author_id` is absent, as in the published `v1.1.0`. GPU Mining's published `author_id` (`370988886`) equals the 32-bit account ID of the `LastOwner` recorded in both game manifests, and the runtime contains `ugc_check_owner` and `UiModAuthorIDIsValid`. Whether an update upload without `author_id` passes the owner check, or whether the uploader writes the field itself, is undocumented. Do not add the field without confirming this at upload time.
 
 `python3 ../zero-sievert-gpu-mining/tools/static_check.py mod` runs the generic Mod API 3 checks (callback scope, `ScriptGet`/`ScriptExpose`, `NpcCopy` destination) on this payload.
+
+## 2026-11-12 Windows validation
+
+Steam App 1782120 is installed at build `26535665`. The running game reached the main menu and displayed `1.4.13`. Its bundled Modding Documentation still labels itself Game `1.4.6` / Mod API `3`; the return value of `ModApiGetVersion()` was not sampled. Build `26249078` was compared through the previous audit findings. A direct comparison requires that build's `data.win`, Modding Documentation (including `exposed_values.txt`), and relevant vanilla data files.
+
+- Source inspected and staged at `2fa8d1b`. The 7-file development payload has per-file hashes. The installed Workshop copy's NPC script differs from the restored source.
+- The shipped reference data contains `barman` and `Loners`. All 133 unique stock IDs, the 5 price-override IDs, and the local NPC sprite were found. The bundled API still requires a fresh `NpcCopy` destination. Catalog entries, gates, and quantities match the published trade script.
+- The generic static checker passed. The game startup used the existing Workshop configuration. Issue [#1](https://github.com/ybtiger107/zero-sievert-legendary-merchant/issues/1) remains INCONCLUSIVE. Test a fresh isolated save first. Test the removed `q1` only with a verified legacy copy containing it.
+
+Readiness: READY FOR RUNTIME TESTING.
