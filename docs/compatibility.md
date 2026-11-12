@@ -76,10 +76,10 @@ Upload metadata: `workshop_id=3472098846` is present. `author_id` is absent, as 
 
 ## 2026-11-12 Windows validation
 
-Steam App 1782120 is installed at build `26535665`. The running game reached the main menu and displayed `1.4.13`. Its bundled Modding Documentation still labels itself Game `1.4.6` / Mod API `3`; the return value of `ModApiGetVersion()` was not sampled. Build `26249078` was compared through the previous audit findings. A direct comparison requires that build's `data.win`, Modding Documentation (including `exposed_values.txt`), and relevant vanilla data files.
+Build `26535665` ran on Windows. The runtime probe returned game `1.4.13` and Mod API `3`. Bundled docs still label themselves Game 1.4.6 / Mod API 3. Build 26249078 was compared through the prior audit findings; its binaries and reference data were unavailable.
 
-- Source inspected and staged at `2fa8d1b`. The 7-file development payload has per-file hashes. The installed Workshop copy's NPC script differs from the restored source.
-- The shipped reference data contains `barman` and `Loners`. All 133 unique stock IDs, the 5 price-override IDs, and the local NPC sprite were found. The bundled API still requires a fresh `NpcCopy` destination. Catalog entries, gates, and quantities match the published trade script.
-- The generic static checker passed. The game startup used the existing Workshop configuration. Issue [#1](https://github.com/ybtiger107/zero-sievert-legendary-merchant/issues/1) remains INCONCLUSIVE. Test a fresh isolated save first. Test the removed `q1` only with a verified legacy copy containing it.
+- Exact `2fa8d1b` failed at mod startup and disabled game entry. `__MODS_TraderSetFaction` rejected `Loners`, which is present in the active save's faction table and Barman data.
+- `1951548` passes `Loners` to `TraderCreate` as in bundled Example 15. Exact standalone startup, fresh-save Hub entry, and saving passed; the resulting `LM_trader` held all 133 stock entries. The generic static checker passed. The catalog, reputation thresholds and values are unchanged.
+- NPC interaction, buying/selling, reputation gates, re-entry duplication, and legacy `q1` coverage remain open under issue #1.
 
-Readiness: READY FOR RUNTIME TESTING.
+Readiness: READY FOR RUNTIME TESTING. The startup blocker was corrected.
