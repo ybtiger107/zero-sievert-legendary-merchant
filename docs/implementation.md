@@ -9,7 +9,7 @@ This describes the compatibility-restored implementation in `mod/`. The immutabl
 - `mod/scripts/trades.script`: stock, reputation gates, quantities, and selected global item-value changes.
 - `mod/scripts/quests.script`: currently a placeholder (`--none`).
 - `mod/npcs/s_hunter_cyclops_idle.png`: custom idle sprite.
-- `mod/meta.ini`: version `v2.0.0`; the last published payload before it was `v1.1.0`. `workshop_id=3472098846` was added on 2026-10-28; the published payload lacked it.
+- `mod/meta.ini`: version `v2.0.1`; the published payload before it was `v2.0.0`. `workshop_id=3472098846` was added on 2026-10-28; the published payload lacked it.
 
 ## Important Flows and Event Hooks
 
