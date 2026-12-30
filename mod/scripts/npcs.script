@@ -11,18 +11,26 @@ SpeakerAddQuestion(
 SpeakerAddQuestion(
     "LM_speaker",
     "How do I trade with you?",
-    "I've dealt with many cases with Barman. Depending on how Loner sees you, the items I can give you will vary. If you complete quests and buy or sell items to Barman or me, your reputation will naturally increase. And by the way, I like blue cigarettes..."
+    "I sell to people I trust. Trade with me and finish jobs for anyone in the bunker, and word gets around. The better I know you, the rarer the gear I bring out. And by the way, I like blue cigarettes..."
 )
+
+SpeakerAddDialogueAction("LM_speaker","How do I stand with you?",func(_npc) {
+	let show_reputation = ScriptGet("LegendaryMerchant3472098846ShowReputation");
+	show_reputation();
+});
 
 --NPC Creation
 NpcCopy("LM","barman")
+--The NPC is friendly to everyone. Trades raise the reputation of the NPC's faction,
+--so a neutral faction keeps his trades from raising Loner reputation as well.
+NpcSetFaction("LM","All Friend")
 
 
 SpriteLoad("s_hunter_cyclops_idle","npcs/s_hunter_cyclops_idle.png",2,false,8,8)
 NpcSetSpriteIdle("LM","s_hunter_cyclops_idle")
 
 NpcSetSpeaker("LM","LM_speaker")
-TraderCreate("LM_trader","Loners")
+TraderCreate("LM_trader","Legendary Merchant")
 NpcSetTraderId("LM","LM_trader")
 TraderSetFormatPages("LM_trader",true)
 TraderSetMoney("LM_trader",true)

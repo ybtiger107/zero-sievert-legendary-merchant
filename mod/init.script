@@ -1,3 +1,6 @@
+-- Create the merchant's own reputation. Runs first: the traders belong to it.
+ScriptExecute("scripts/reputation.script");
+
 -- Create Legendary Merchant
 ScriptExecute("scripts/npcs.script");
 
@@ -13,6 +16,9 @@ ScriptExecute("scripts/quests.script");
 
 -- Hub Changes
 EventAssignFunction("enter_hub",func() {
+	let load_reputation = ScriptGet("LegendaryMerchant3472098846LoadReputation");
+	load_reputation();
+
 	let main = NpcSpawn("LM",720,1290);
 	NpcSetSpeaker("LM","LM_speaker");
 	NpcSetTraderId("LM","LM_trader");

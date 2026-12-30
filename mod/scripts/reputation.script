@@ -1,0 +1,64 @@
+-- The merchant's own reputation, 0 to 1000, starting at 0.
+--
+-- The shop reads the player's standing with the trader's faction, so the three
+-- stocks belong to a faction of their own. The saved value lives in this mod's
+-- FileData, which is separate per save slot: the engine merges a loaded save's
+-- factions over those in memory, so a value left from another slot could leak.
+-- The structure is changed in place and the game writes it with its own saves,
+-- so a long list of sold items does not cause one disk write per item.
+
+if (FactionExists("Legendary Merchant") == false) {
+	FactionCreate("Legendary Merchant");
+	FactionSetName("Legendary Merchant","Legendary Merchant");
+	FactionSetRelationship("Legendary Merchant","Player",0);
+}
+
+-- Put the saved value into the faction. Called on every Hub entry.
+ScriptExpose("LegendaryMerchant3472098846LoadReputation",func() {
+	let state = FileDataRead("lm_3472098846_reputation");
+	if (state == undefined) {
+		FileDataWrite("lm_3472098846_reputation",{ version : 1, value : 0 });
+		state = FileDataRead("lm_3472098846_reputation");
+	}
+	if (FactionExists("Legendary Merchant") == false) {
+		FactionCreate("Legendary Merchant");
+		FactionSetName("Legendary Merchant","Legendary Merchant");
+	}
+	FactionSetRelationship("Legendary Merchant","Player",Clamp(state.value,0,1000));
+});
+
+ScriptExpose("LegendaryMerchant3472098846AddReputation",func(amount) {
+	let state = FileDataRead("lm_3472098846_reputation");
+	if (state == undefined) {
+		return;
+	}
+	FactionAddRep("Legendary Merchant",amount);
+	StructSet(state,"value",FactionGetRep("Legendary Merchant"));
+});
+
+ScriptExpose("LegendaryMerchant3472098846ShowReputation",func() {
+	ShowMessage("Legendary Merchant reputation: " + String(Floor(FactionGetRep("Legendary Merchant"))) + " / 1000");
+});
+
+-- Buying: 30 per 100,000 of base value. Selling: 7.5 per 100,000, because the
+-- default sale price is a quarter of base value. The engine gives 20 per
+-- 100,000 traded, but its Loner scale starts at 300 instead of 0.
+EventAssignFunction("item_bought",func(item_id,quantity,trader_id) {
+	if (trader_id == "LM_trader" or trader_id == "LM_green_trader" or trader_id == "LM_crimson_trader") {
+		let add_reputation = ScriptGet("LegendaryMerchant3472098846AddReputation");
+		add_reputation(ItemGetPriceValue(item_id) * quantity * 0.0003);
+	}
+});
+
+EventAssignFunction("item_sold",func(item_id,quantity,trader_id) {
+	if (trader_id == "LM_trader" or trader_id == "LM_green_trader" or trader_id == "LM_crimson_trader") {
+		let add_reputation = ScriptGet("LegendaryMerchant3472098846AddReputation");
+		add_reputation(ItemGetPriceValue(item_id) * quantity * 0.000075);
+	}
+});
+
+-- Any finished quest, daily quests included.
+EventAssignFunction("quest_completed",func(quest_id) {
+	let add_reputation = ScriptGet("LegendaryMerchant3472098846AddReputation");
+	add_reputation(10);
+});

@@ -12,12 +12,12 @@ Provide a reputation-gated merchant who makes rare, faction, boss, and event equ
 
 ## Intended Player Experience
 
-Players meet an exceptional retired hunter near the Conductor, build Loner reputation through ordinary play and trade, and gradually unlock hard-to-find equipment. The merchant should reduce meaningless repetition without erasing progression.
+Players meet an exceptional retired hunter near the Conductor, build a reputation with the hunter through trade and quests, and gradually unlock hard-to-find equipment. The merchant should reduce meaningless repetition without erasing progression.
 
 ## Gameplay / Functional Loop
 
 1. Find the merchant outside the bunker near the Conductor.
-2. Improve shared Loner reputation through quests, daily quests, and trade.
+2. Raise the merchant's own reputation, from 0, by trading with him and finishing any quest.
 3. Spend rubles on increasingly rare items as reputation gates are met.
 4. Use the catalog as an alternative to repeated boss or faction farming.
 
@@ -26,27 +26,27 @@ Players meet an exceptional retired hunter near the Conductor, build Loner reput
 - Custom merchant NPC, dialogue, sprite, and trader inventory.
 - Large catalog of keys, armor, backpacks, ammunition, weapons, magazines, attachments, and grenades.
 - Reputation requirements per item and selected value adjustments.
-- The merchant can put out Green Army or Crimson Corporation exclusives through dialogue, sold for Loner reputation, so joining one side does not lock out the other side's gear.
+- The merchant can put out Green Army or Crimson Corporation exclusives through dialogue, so joining one side does not lock out the other side's gear.
 
 ## Core Invariants
 
 - The merchant provides an alternate acquisition route for rare items, not free access.
 - Stronger and rarer items remain meaningfully gated by price and reputation.
 - The merchant remains accessible near the Conductor, outside the bunker interior.
-- Ordinary vanilla progression remains useful because the merchant shares Loner reputation.
+- Ordinary vanilla progression remains useful because every finished quest also raises the merchant's reputation.
 - Catalog changes are balance/content decisions; accidental omissions or stale IDs are not product requirements.
 
 ## Balance and Progression
 
-The historical promise is “more reasonable and balanced prices,” not universally cheap items. Current reputation gates range from zero for a basic consumable to 1,000 for exceptional items. Several event-item base values are deliberately adjusted. The 2026-12-31 overhaul replaced the published gates: anything a vanilla trader also sells now opens at the reputation that trader asks, and top-tier or boss gear keeps its own late gate. Stock quantities are unchanged.
+The historical promise is “more reasonable and balanced prices,” not universally cheap items. Current reputation gates range from zero for a basic consumable to 1,000 for exceptional items. Several event-item base values are deliberately adjusted. The 2026-12-31 overhaul replaced the published gates with a 0 to 1,000 scale of the merchant's own reputation, set by each item's role and performance. Stock quantities are unchanged.
 
 ## Current Implementation Summary
 
-The mod creates an NPC, copies the vanilla Barman NPC data, applies a custom sprite and dialogue, creates a Loner-linked `LM_trader`, populates its stock, and spawns `LM` from the `enter_hub` hook. See [docs/implementation.md](docs/implementation.md).
+The mod creates an NPC, copies the vanilla Barman NPC data, applies a custom sprite and dialogue, creates `LM_trader` in a faction of its own, populates its stock, and spawns `LM` from the `enter_hub` hook. See [docs/implementation.md](docs/implementation.md).
 
 ## Known Limitations
 
-- The independent merchant faction mentioned historically remains unimplemented; Loner reputation is used.
+- The game's reputation screen lists only its own factions, so the merchant's reputation is shown through his dialogue.
 - The catalog requires manual maintenance as vanilla content changes.
 - Public reports include the mod not appearing, inability to interact, and a cross-mod `s_numbers` sprite error; causes are not fully established.
 
@@ -61,7 +61,7 @@ The merchant holds 156 items plus 75 Green Army and 72 Crimson exclusives. All I
 ## Future Direction
 
 - **Compatibility Hardening:** verify loading, interaction, spawn behavior, reputation gates, catalog entries, and mixed-mod load orders on Windows.
-- **Feature Evolution:** an independent faction, expanded quests, and new catalog items remain possible future ideas, not current requirements.
+- **Feature Evolution:** expanded quests and new catalog items remain possible future ideas, not current requirements.
 
 ## Steam Workshop
 

@@ -88,11 +88,40 @@ Official patch notes date most of these to the Armoury (2025-09), Rotking (2025-
 - The player sees one merchant. `scripts/faction_stock.script` defines `LM_green` and `LM_crimson`, copies of `LM` with their own speaker and Loner-linked trader. All three spawn on `enter_hub`; the two not on show wait at (1300, 1400) and (1340, 1400), inside the solid block east of the tracks, kept awake with `NpcKeepActive`. A `SpeakerAddDialogueAction` choice swaps which one stands at (720, 1290) with `NpcTeleport`. The conversation closes, so the player talks again to trade.
 - This needs Mod API 5. It uses documented functions plus mod-named variables on the NPC instances. An earlier version used two visible smugglers.
 - Stock rule: items only that faction's trader sells and `LM` does not. Left out: quest items, consumables, and attachments worth less than 2,000 (factory parts).
-- Gate rule for anything a vanilla trader sells: the lowest vanilla level, rounded up to 50. Minimum 300 for `LM` stock, 200 for faction stock. Quest-gated and hidden-trader items (.50 BMG, M82, end-game armor and backpack) keep their own gates. Eight `LM`-only parts were aligned with the weapon or ammunition they belong to.
-- This changed 81 of the 133 published gates: 45 up, 36 down. AA-12 returns to a late gate (850), reversing the 1.1.0 reduction.
+- The gates in this section were replaced by the scale below.
 
 ### Shop page capacity
 
 The engine lays out each trader page on a grid 8 cells wide and 11 high, first fit in script order, and silently drops items that do not fit. A simulation using the game's sprite sizes reproduced all 133 saved item positions exactly. It showed that the previous commit's `ak_74_voss` did not fit; rifles are now ordered so that all ten do. The `LM` rifle page is full (80 of 88 cells, no room for another rifle). Re-check capacity whenever stock is added.
 
 Static checks and the layout simulation pass. NPC appearance, positions, dialogue, and trading are not runtime-tested.
+
+## Own Reputation and Gate Scale (2026-12-31, Game 1.5.2)
+
+`scripts/reputation.script` creates the faction `Legendary Merchant`; all three stocks belong to it.
+
+- Starts at 0 in every save, also in saves that used Loner gates before. The value is stored per save slot in FileData (`lm_3472098846_reputation`) and put into the faction on `enter_hub`.
+- Raised by buying (base value x 0.0003), selling (base value x 0.000075) and any completed quest (+10). About 3.3 million roubles of purchases, or 100 quests, reach 1,000.
+- The engine credits trade reputation to the NPC's faction, not the trader's. The NPC is set to `All Friend`, so trades no longer raise Loner reputation and a standing of 0 cannot make him hostile.
+- The game's reputation screen has a fixed faction list, so a dialogue choice shows the value.
+
+Gates (303 items) follow role and performance, not vanilla trader levels:
+
+| Role | Measure |
+| --- | --- |
+| Ammunition | Penetration: (pen - 25) x 20. Late gates for chemical 7.62x25, AP buckshot, Horizon 5.45, .50 BMG |
+| Weapons | Damage rate, best round's penetration, magazine, recoil, within pistol/SMG, shotgun, rifle and marksman groups |
+| Armor | Class, then pierce resistance, environmental resistance, weight, passive effect |
+| Backpacks, headsets | Carry weight and handling, night vision quality |
+| Stocks, grips, handguards, barrels, brakes | Ergonomics + recoil reduction + accuracy + damage |
+| Magazines | Capacity against the weapon's standard size |
+| Suppressors, scopes | Calibre and recoil, magnification |
+| Keys, grenades | Value of the area opened, damage and effect |
+
+A part for one or two weapons opens at most 250 above its weapon, and parts of weapons at 700 or more at most 150 below it.
+
+| Reputation | 0-199 | 200-399 | 400-599 | 600-799 | 800-999 | 1000 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Items | 89 | 94 | 49 | 41 | 25 | 5 |
+
+Static checks only; reputation gain, saving and slot separation are not runtime-tested.
