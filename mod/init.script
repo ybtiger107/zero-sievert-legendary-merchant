@@ -1,6 +1,9 @@
 -- Create the merchant's own reputation. Runs first: the traders belong to it.
 ScriptExecute("scripts/reputation.script");
 
+-- Create the merchant's conversation. Runs before the NPCs that use it.
+ScriptExecute("scripts/dialogue.script");
+
 -- Create Legendary Merchant
 ScriptExecute("scripts/npcs.script");
 
@@ -43,4 +46,7 @@ EventAssignFunction("enter_hub",func() {
 	crimson.lm_3472098846_main = main;
 	crimson.lm_3472098846_green = green;
 	crimson.lm_3472098846_crimson = crimson;
+
+	let update_greeting = ScriptGet("LegendaryMerchant3472098846UpdateGreeting");
+	update_greeting(main);
 });

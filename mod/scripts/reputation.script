@@ -78,6 +78,7 @@ EventAssignFunction("quest_completed",func(quest_id) {
 ObjectAddScript("obj_player","create_event",func(_inst) {
 	_inst.lm_3472098846_talked_to = undefined;
 	_inst.lm_3472098846_shop_open = false;
+	_inst.lm_3472098846_stock = "main";
 });
 
 ObjectAddScript("obj_player","step_normal_event",func(_inst) {
@@ -93,6 +94,8 @@ ObjectAddScript("obj_player","step_normal_event",func(_inst) {
 	} else {
 		if (_inst.lm_3472098846_shop_open) {
 			merchant.faction = "All Friend";
+			let update_greeting = ScriptGet("LegendaryMerchant3472098846UpdateGreeting");
+			update_greeting(merchant);
 			_inst.lm_3472098846_shop_open = false;
 			_inst.lm_3472098846_talked_to = undefined;
 		}
@@ -109,5 +112,14 @@ EventAssignFunction("dialogue_started",func(npc_instance,speaker_id) {
 		let load_reputation = ScriptGet("LegendaryMerchant3472098846LoadReputation");
 		load_reputation();
 		player.lm_3472098846_talked_to = npc_instance;
+		player.lm_3472098846_stock = "main";
+		if (speaker_id == "LM_green_speaker") {
+			player.lm_3472098846_stock = "green";
+		}
+		if (speaker_id == "LM_crimson_speaker") {
+			player.lm_3472098846_stock = "crimson";
+		}
+		let update_greeting = ScriptGet("LegendaryMerchant3472098846UpdateGreeting");
+		update_greeting(npc_instance);
 	}
 });

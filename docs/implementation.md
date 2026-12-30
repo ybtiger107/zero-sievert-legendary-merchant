@@ -85,7 +85,7 @@ Official patch notes date most of these to the Armoury (2025-09), Rotking (2025-
 
 ## Trader Overhaul (2026-12-31, Game 1.5.2)
 
-- The player sees one merchant. `scripts/faction_stock.script` defines `LM_green` and `LM_crimson`, copies of `LM` with their own speaker and Loner-linked trader. All three spawn on `enter_hub`; the two not on show wait at (1300, 1400) and (1340, 1400), inside the solid block east of the tracks, kept awake with `NpcKeepActive`. A `SpeakerAddDialogueAction` choice swaps which one stands at (720, 1290) with `NpcTeleport`. The conversation closes, so the player talks again to trade.
+- The player sees one merchant. `scripts/faction_stock.script` defines `LM_green` and `LM_crimson`, copies of `LM` with their own speaker and Loner-linked trader. All three spawn on `enter_hub`; the two not on show wait at (1300, 1400) and (1340, 1400), inside the solid block east of the tracks, kept awake with `NpcKeepActive`. Picking a stock in conversation swaps which one stands at (720, 1290) with `NpcTeleport`. The conversation closes, so the player talks again to trade.
 - This needs Mod API 5. It uses documented functions plus mod-named variables on the NPC instances. An earlier version used two visible smugglers.
 - Stock rule: items only that faction's trader sells and `LM` does not. Left out: quest items, consumables, and attachments worth less than 2,000 (factory parts).
 - The gates in this section were replaced by the scale below.
@@ -103,7 +103,7 @@ Static checks and the layout simulation pass. NPC appearance, positions, dialogu
 - Starts at 0 in every save, also in saves that used Loner gates before. The value is stored per save slot in FileData (`lm_3472098846_reputation`) and put into the faction on `enter_hub`.
 - Raised by buying (base value x 0.0003), selling (base value x 0.000075) and any completed quest (+10). About 3.3 million roubles of purchases, or 100 quests, reach 1,000.
 - The engine uses the NPC's faction, not the trader's, for two things: trade reputation goes to the faction in the NPC definition, and shop locks compare against the faction of the NPC instance. The definition is `All Friend`, so trades no longer raise Loner reputation and a standing of 0 cannot make him hostile. The instance switches to `Legendary Merchant` only while his shop is open. This sets the undocumented instance variable `faction`.
-- The game's reputation screen has a fixed faction list, so a dialogue choice shows the value.
+- The game's reputation screen has a fixed faction list, so the merchant's greeting shows the value.
 
 Gates (303 items) follow role and performance, not vanilla trader levels:
 
@@ -125,3 +125,14 @@ A part for one or two weapons opens at most 250 above its weapon, and parts of w
 | Items | 89 | 94 | 49 | 41 | 25 | 5 |
 
 Static checks only; reputation gain, saving and slot separation are not runtime-tested.
+
+## Conversation and Repeatable Job (2026-12-31, Game 1.5.2)
+
+`scripts/dialogue.script` gives all three stocks the same five choices: `Trade - <stock>`, `Any work for me?`, `Show me other gear.`, questions, `Bye.` The first line names the stock on show.
+
+- Stock choice and jobs open the engine's `PickerOpen` screen. The stock already on show is locked: swapping a merchant with himself would move him out of sight.
+- The greeting shows a line per reputation tier (0, 200, 600, 1000) and the value. The engine copies greetings to an NPC when it is created, so the script also updates the undocumented instance array `text_hello`.
+- Job: a full stack (5) of `blue_cigarettes` from the bag gives +75, without limit until reputation is full. No vanilla trader sells them; they are rare or epic loot worth 25,000 a stack. Fourteen stacks reach 1,000, against about 3.3 million roubles of purchases.
+- It is not a native quest and does not appear in the PDA. The engine records a completed mod quest for good with no way to reset it, and keeps quest offers per NPC ID, so the three stocks could not share one.
+
+Static checks only.

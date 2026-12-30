@@ -2,12 +2,13 @@
 --
 -- A shop page is 8x11 cells and silently drops items that do not fit, so the
 -- faction exclusives need traders of their own. LM_green and LM_crimson look
--- like LM and wait out of sight. Choosing a stock in dialogue swaps which of
+-- like LM and wait out of sight. Choosing a stock (dialogue.script) swaps which of
 -- the three stands at the merchant's spot. The engine keeps and saves each
 -- stock natively.
 --
 -- Stock is gear that only one faction trader sells, gated by the merchant's
--- own reputation, so joining a side does not lock out the other side's gear. This file must run after npcs.script, which creates LM.
+-- own reputation, so joining a side does not lock out the other side's gear.
+-- This file must run after npcs.script, which creates LM.
 
 -- Move the chosen merchant to the visible spot and the current one away.
 ScriptExpose("LegendaryMerchant3472098846ShowStock",func(_npc,stock) {
@@ -26,34 +27,7 @@ ScriptExpose("LegendaryMerchant3472098846ShowStock",func(_npc,stock) {
 	}
 });
 
-SpeakerAddDialogueAction("LM_speaker","Put out Green Army gear.",func(_npc) {
-	let show_stock = ScriptGet("LegendaryMerchant3472098846ShowStock");
-	show_stock(_npc,"green");
-});
-SpeakerAddDialogueAction("LM_speaker","Put out Crimson gear.",func(_npc) {
-	let show_stock = ScriptGet("LegendaryMerchant3472098846ShowStock");
-	show_stock(_npc,"crimson");
-});
-
 -- Green Army stock
-SpeakerCreate("LM_green_speaker");
-SpeakerSetMoves("LM_green_speaker",false);
-SpeakerAddDialogueChoice("LM_green_speaker",DIALOGUE_TYPE_back,"Bye.");
-SpeakerAddDialogueChoice("LM_green_speaker",DIALOGUE_TYPE_trade,"Trade (Green Army gear)");
-SpeakerAddDialogueAction("LM_green_speaker","Put out your legendary gear again.",func(_npc) {
-	let show_stock = ScriptGet("LegendaryMerchant3472098846ShowStock");
-	show_stock(_npc,"main");
-});
-SpeakerAddDialogueAction("LM_green_speaker","Put out Crimson gear.",func(_npc) {
-	let show_stock = ScriptGet("LegendaryMerchant3472098846ShowStock");
-	show_stock(_npc,"crimson");
-});
-SpeakerAddDialogueAction("LM_green_speaker","How do I stand with you?",func(_npc) {
-	let show_reputation = ScriptGet("LegendaryMerchant3472098846ShowReputation");
-	show_reputation();
-});
-SpeakerAddDialogueChoice("LM_green_speaker",DIALOGUE_TYPE_question,"I have some questions.");
-SpeakerAddQuestion("LM_green_speaker","Where did you get Green Army gear?","Crates go missing from their depot, and I find them. Handy if you signed up with Crimson. I only care how well I know you.");
 NpcCopy("LM_green","LM");
 NpcSetSpeaker("LM_green","LM_green_speaker");
 TraderCreate("LM_green_trader","Legendary Merchant");
@@ -159,24 +133,6 @@ TraderAddItem("LM_green_trader","mod_brake_762x54r",5,250)
 
 
 -- Crimson stock
-SpeakerCreate("LM_crimson_speaker");
-SpeakerSetMoves("LM_crimson_speaker",false);
-SpeakerAddDialogueChoice("LM_crimson_speaker",DIALOGUE_TYPE_back,"Bye.");
-SpeakerAddDialogueChoice("LM_crimson_speaker",DIALOGUE_TYPE_trade,"Trade (Crimson gear)");
-SpeakerAddDialogueAction("LM_crimson_speaker","Put out your legendary gear again.",func(_npc) {
-	let show_stock = ScriptGet("LegendaryMerchant3472098846ShowStock");
-	show_stock(_npc,"main");
-});
-SpeakerAddDialogueAction("LM_crimson_speaker","Put out Green Army gear.",func(_npc) {
-	let show_stock = ScriptGet("LegendaryMerchant3472098846ShowStock");
-	show_stock(_npc,"green");
-});
-SpeakerAddDialogueAction("LM_crimson_speaker","How do I stand with you?",func(_npc) {
-	let show_reputation = ScriptGet("LegendaryMerchant3472098846ShowReputation");
-	show_reputation();
-});
-SpeakerAddDialogueChoice("LM_crimson_speaker",DIALOGUE_TYPE_question,"I have some questions.");
-SpeakerAddQuestion("LM_crimson_speaker","Where did you get Crimson gear?","Crates go missing from their depot, and I find them. Handy if you signed up with the Green Army. I only care how well I know you.");
 NpcCopy("LM_crimson","LM");
 NpcSetSpeaker("LM_crimson","LM_crimson_speaker");
 TraderCreate("LM_crimson_trader","Legendary Merchant");
