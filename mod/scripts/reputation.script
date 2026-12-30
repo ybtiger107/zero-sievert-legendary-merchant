@@ -1,7 +1,6 @@
 -- The merchant's own reputation, 0 to 1000, starting at 0.
 --
--- The shop reads the player's standing with the trader's faction, so the three
--- stocks belong to a faction of their own. The saved value lives in this mod's
+-- The merchant has a faction of his own to hold it. The saved value lives in this mod's
 -- FileData, which is separate per save slot: the engine merges a loaded save's
 -- factions over those in memory, so a value left from another slot could leak.
 -- The structure is changed in place and the game writes it with its own saves,
@@ -27,6 +26,13 @@ ScriptExpose("LegendaryMerchant3472098846LoadReputation",func() {
 		FactionSetName("Legendary Merchant","Legendary Merchant");
 	}
 	FactionSetRelationship("Legendary Merchant","Player",Clamp(state.value,0,1000));
+	-- New factions start hostile to everyone. Keep the other people of the Hub
+	-- friendly while the merchant wears this faction.
+	FactionSetRelationship("Legendary Merchant","Loners",1000);
+	FactionSetRelationship("Legendary Merchant","Green Army",1000);
+	FactionSetRelationship("Legendary Merchant","Crimson Corporation",1000);
+	FactionSetRelationship("Legendary Merchant","Scientists",1000);
+	FactionSetRelationship("Legendary Merchant","All Friend",1000);
 });
 
 ScriptExpose("LegendaryMerchant3472098846AddReputation",func(amount) {
@@ -65,9 +71,43 @@ EventAssignFunction("quest_completed",func(quest_id) {
 	add_reputation(10);
 });
 
+-- The shop unlocks items by the player's standing with the faction of the NPC
+-- instance, not the trader's. NPCs treat a player below 250 as an enemy, so the
+-- merchant stays "All Friend" and wears his own faction only while his shop is
+-- open. The shop checks the standing again on every draw and click.
+ObjectAddScript("obj_player","create_event",func(_inst) {
+	_inst.lm_3472098846_talked_to = undefined;
+	_inst.lm_3472098846_shop_open = false;
+});
+
+ObjectAddScript("obj_player","step_normal_event",func(_inst) {
+	let merchant = _inst.lm_3472098846_talked_to;
+	if (merchant == undefined) {
+		return;
+	}
+	if (InventoryIsOpen()) {
+		if (_inst.lm_3472098846_shop_open == false) {
+			merchant.faction = "Legendary Merchant";
+			_inst.lm_3472098846_shop_open = true;
+		}
+	} else {
+		if (_inst.lm_3472098846_shop_open) {
+			merchant.faction = "All Friend";
+			_inst.lm_3472098846_shop_open = false;
+			_inst.lm_3472098846_talked_to = undefined;
+		}
+	}
+});
+
 EventAssignFunction("dialogue_started",func(npc_instance,speaker_id) {
+	let player = GetInstanceOfObject("obj_player");
+	if (player == -1) {
+		return;
+	}
+	player.lm_3472098846_talked_to = undefined;
 	if (speaker_id == "LM_speaker" or speaker_id == "LM_green_speaker" or speaker_id == "LM_crimson_speaker") {
 		let load_reputation = ScriptGet("LegendaryMerchant3472098846LoadReputation");
 		load_reputation();
+		player.lm_3472098846_talked_to = npc_instance;
 	}
 });
