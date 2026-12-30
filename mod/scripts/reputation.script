@@ -44,10 +44,6 @@ ScriptExpose("LegendaryMerchant3472098846AddReputation",func(amount) {
 	StructSet(state,"value",FactionGetRep("Legendary Merchant"));
 });
 
-ScriptExpose("LegendaryMerchant3472098846ShowReputation",func() {
-	ShowMessage("Legendary Merchant reputation: " + String(Floor(FactionGetRep("Legendary Merchant"))) + " / 1000");
-});
-
 -- Buying: 30 per 100,000 of base value. Selling: 7.5 per 100,000, because the
 -- default sale price is a quarter of base value. The engine gives 20 per
 -- 100,000 traded, but its Loner scale starts at 300 instead of 0.

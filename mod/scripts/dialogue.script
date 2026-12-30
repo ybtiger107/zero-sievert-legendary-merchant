@@ -66,13 +66,14 @@ ScriptExpose("LegendaryMerchant3472098846OpenStocks",func() {
 -- native quest could not be repeated or shared by the three stocks.
 ScriptExpose("LegendaryMerchant3472098846OpenJobs",func() {
 	let count = InventoryItemCount("blue_cigarettes");
-	let full = FactionGetRep("Legendary Merchant") >= 1000;
+	let reputation = Floor(FactionGetRep("Legendary Merchant"));
+	let full = reputation >= 1000;
 	let tile_name = "Wilfon Cigarettes " + String(count) + " / 5";
 	if (full) {
 		tile_name = "Reputation is full";
 	}
 	PickerOpen({
-		title : "Bring 5 in your bag: +75 reputation",
+		title : "5 from your bag: +75 reputation (" + String(reputation) + " / 1000)",
 		tiles : [
 			{ id : "cigarettes", name : tile_name, sprite : "s_item_cigarettes_blue", locked : count < 5 or full }
 		],
@@ -130,8 +131,10 @@ ScriptExpose("LegendaryMerchant3472098846HandOverCigarettes",func() {
 			update_greeting(player.lm_3472098846_talked_to);
 		}
 	}
-	let show_reputation = ScriptGet("LegendaryMerchant3472098846ShowReputation");
-	show_reputation();
+	-- Open the jobs again: the title shows the new reputation, the tile what is
+	-- left, and the next stack can be handed over at once.
+	let open_jobs = ScriptGet("LegendaryMerchant3472098846OpenJobs");
+	open_jobs();
 });
 
 -- Greeting beside the choices: a line for the reputation tier and the value.
