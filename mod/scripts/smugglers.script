@@ -1,0 +1,228 @@
+-- Smugglers sell gear that only one faction trader stocks, gated by Loner
+-- reputation at the level that faction asks. A player who joined the other
+-- side keeps a route to it. Two traders are needed because each shop page
+-- is 8x11 cells and silently drops items that do not fit.
+
+-- Green Army stock
+SpeakerCreate("LM_smuggler_green_speaker");
+SpeakerSetMoves("LM_smuggler_green_speaker",false);
+SpeakerAddDialogueChoice("LM_smuggler_green_speaker",DIALOGUE_TYPE_back,"Bye.");
+SpeakerAddDialogueChoice("LM_smuggler_green_speaker",DIALOGUE_TYPE_trade,"Trade");
+SpeakerAddDialogueChoice("LM_smuggler_green_speaker",DIALOGUE_TYPE_question,"I have some questions.");
+SpeakerAddQuestion("LM_smuggler_green_speaker","What are you selling?","Green Army stock. Crates go missing from their depot, and I find them. Handy if you work for Crimson.");
+SpeakerAddQuestion("LM_smuggler_green_speaker","How do I trade with you?","My gear follows your standing with the Loners, not with the army or the corporation. Pick whichever side you like. I still sell.");
+NpcCopy("LM_smuggler_green","barman");
+NpcSetSpriteIdle("LM_smuggler_green","s_ga_standard_3_idle");
+NpcSetSpeaker("LM_smuggler_green","LM_smuggler_green_speaker");
+TraderCreate("LM_smuggler_green_trader","Loners");
+TraderSetFormatPages("LM_smuggler_green_trader",true);
+TraderSetMoney("LM_smuggler_green_trader",true);
+NpcSetTraderId("LM_smuggler_green","LM_smuggler_green_trader");
+NpcSetName("LM_smuggler_green","Green Army Smuggler");
+NpcSetWeapon("LM_smuggler_green","no_weapon");
+
+-- Equipment
+TraderAddItem("LM_smuggler_green_trader","armor_faction1_standard_0",5,200)
+TraderAddItem("LM_smuggler_green_trader","armor_faction1_0",5,350)
+TraderAddItem("LM_smuggler_green_trader","armor_faction1_recon",5,450)
+TraderAddItem("LM_smuggler_green_trader","armor_faction1_1",5,550)
+TraderAddItem("LM_smuggler_green_trader","armor_faction1_hazard",5,650)
+TraderAddItem("LM_smuggler_green_trader","armor_faction1_2",5,800)
+TraderAddItem("LM_smuggler_green_trader","armor_faction1_heavy",5,900)
+TraderAddItem("LM_smuggler_green_trader","backpack_ga_1",5,200)
+TraderAddItem("LM_smuggler_green_trader","backpack_ga_2",5,450)
+TraderAddItem("LM_smuggler_green_trader","backpack_ga_3",5,800)
+
+-- Ammo
+TraderAddItem("LM_smuggler_green_trader","ammo_9x39",250,250)
+TraderAddItem("LM_smuggler_green_trader","ammo_127x55_hp",250,450)
+
+-- Pistol and SMG
+TraderAddItem("LM_smuggler_green_trader","aps",5,350)
+TraderAddItem("LM_smuggler_green_trader","p90",5,600)
+TraderAddItem("LM_smuggler_green_trader","tt_tokarev",5,200)
+TraderAddItem("LM_smuggler_green_trader","pp19_bizon",5,200)
+TraderAddItem("LM_smuggler_green_trader","sr3mp",5,600)
+
+-- Shotgun
+TraderAddItem("LM_smuggler_green_trader","mp153",5,350)
+TraderAddItem("LM_smuggler_green_trader","saiga12",5,550)
+
+-- Rifle
+TraderAddItem("LM_smuggler_green_trader","akm",5,250)
+TraderAddItem("LM_smuggler_green_trader","adar",5,250)
+TraderAddItem("LM_smuggler_green_trader","ak_12",5,650)
+TraderAddItem("LM_smuggler_green_trader","ak_15",5,750)
+TraderAddItem("LM_smuggler_green_trader","ak_101",5,600)
+TraderAddItem("LM_smuggler_green_trader","groza_1",5,550)
+TraderAddItem("LM_smuggler_green_trader","ak_9",5,350)
+
+-- Sniper and DMR
+TraderAddItem("LM_smuggler_green_trader","sv98_1",5,450)
+TraderAddItem("LM_smuggler_green_trader","tapco",5,450)
+TraderAddItem("LM_smuggler_green_trader","svd",5,600)
+TraderAddItem("LM_smuggler_green_trader","avt_40",5,550)
+TraderAddItem("LM_smuggler_green_trader","svt_40",5,500)
+
+-- Stock and Barrel
+TraderAddItem("LM_smuggler_green_trader","mod_ak74_stock_2",5,250)
+TraderAddItem("LM_smuggler_green_trader","mod_svd_stock_3",5,800)
+TraderAddItem("LM_smuggler_green_trader","mod_mk47_barrel_1",5,450)
+
+-- Magazine
+TraderAddItem("LM_smuggler_green_trader","mod_val_magazine_30_poly",5,600)
+TraderAddItem("LM_smuggler_green_trader","mod_pp91_magazine_2",5,200)
+TraderAddItem("LM_smuggler_green_trader","mod_sks_magazine_20",5,250)
+TraderAddItem("LM_smuggler_green_trader","mod_saiga_12_magazine10",5,650)
+TraderAddItem("LM_smuggler_green_trader","mod_svd_magazine_2",5,650)
+TraderAddItem("LM_smuggler_green_trader","mod_ak101_magazine_tactical",5,250)
+TraderAddItem("LM_smuggler_green_trader","mod_groza_magazine_30",5,400)
+TraderAddItem("LM_smuggler_green_trader","mod_svt_magazine_15",5,550)
+
+-- Handguard and Grip
+TraderAddItem("LM_smuggler_green_trader","mod_ak_wooden_grip",5,200)
+TraderAddItem("LM_smuggler_green_trader","mod_ak_wooden_grip_rail",5,200)
+TraderAddItem("LM_smuggler_green_trader","mod_ak74u_handguard_1",5,200)
+TraderAddItem("LM_smuggler_green_trader","mod_sks_handguard_1",5,250)
+TraderAddItem("LM_smuggler_green_trader","mod_ak74_handguard_2_b",5,250)
+TraderAddItem("LM_smuggler_green_trader","mod_pp91_handguard",5,200)
+TraderAddItem("LM_smuggler_green_trader","mod_svd_handguard_2",5,700)
+TraderAddItem("LM_smuggler_green_trader","mod_saiga_12_handguard_2",5,550)
+TraderAddItem("LM_smuggler_green_trader","mod_saiga_12_handguard_4",5,800)
+TraderAddItem("LM_smuggler_green_trader","mod_ak74u_handguard_2",5,200)
+TraderAddItem("LM_smuggler_green_trader","mod_p90_handguard",5,600)
+TraderAddItem("LM_smuggler_green_trader","mod_tapco_handguard_2",5,550)
+TraderAddItem("LM_smuggler_green_trader","mod_ak74_handguard_3",5,550)
+TraderAddItem("LM_smuggler_green_trader","mod_ak74_handguard_zhukov_desert",5,550)
+TraderAddItem("LM_smuggler_green_trader","mod_ak74_handguard_moe_grey",5,250)
+TraderAddItem("LM_smuggler_green_trader","mod_groza_handguard_1",5,250)
+TraderAddItem("LM_smuggler_green_trader","mod_groza_handguard_2",5,450)
+TraderAddItem("LM_smuggler_green_trader","mod_svt_handguard",5,500)
+TraderAddItem("LM_smuggler_green_trader","mod_9a91_handguard_rail",5,250)
+
+-- Attachment and Scope
+TraderAddItem("LM_smuggler_green_trader","mod_silencer_9x39",5,450)
+TraderAddItem("LM_smuggler_green_trader","mod_scope_pu",5,200)
+TraderAddItem("LM_smuggler_green_trader","mod_scope_pso",5,200)
+TraderAddItem("LM_smuggler_green_trader","mod_foregrip_4",5,250)
+TraderAddItem("LM_smuggler_green_trader","mod_foregrip_vertical_tan",5,250)
+TraderAddItem("LM_smuggler_green_trader","mod_foregrip_2",5,250)
+TraderAddItem("LM_smuggler_green_trader","mod_laser_box_tan",5,200)
+TraderAddItem("LM_smuggler_green_trader","mod_silencer_762x54r_2",5,800)
+TraderAddItem("LM_smuggler_green_trader","mod_groza_barrel_2",5,550)
+TraderAddItem("LM_smuggler_green_trader","mod_silencer_9x39_long",5,700)
+TraderAddItem("LM_smuggler_green_trader","mod_ash12_silencer_1",5,700)
+TraderAddItem("LM_smuggler_green_trader","mod_silencer_545x39_pbs",5,500)
+TraderAddItem("LM_smuggler_green_trader","mod_brake_545x39_pws",5,450)
+TraderAddItem("LM_smuggler_green_trader","mod_brake_762x54r",5,400)
+
+
+-- Crimson Corporation stock
+SpeakerCreate("LM_smuggler_crimson_speaker");
+SpeakerSetMoves("LM_smuggler_crimson_speaker",false);
+SpeakerAddDialogueChoice("LM_smuggler_crimson_speaker",DIALOGUE_TYPE_back,"Bye.");
+SpeakerAddDialogueChoice("LM_smuggler_crimson_speaker",DIALOGUE_TYPE_trade,"Trade");
+SpeakerAddDialogueChoice("LM_smuggler_crimson_speaker",DIALOGUE_TYPE_question,"I have some questions.");
+SpeakerAddQuestion("LM_smuggler_crimson_speaker","What are you selling?","Crimson Corporation stock. They lose a shipment now and then. Handy if you work for the Green Army.");
+SpeakerAddQuestion("LM_smuggler_crimson_speaker","How do I trade with you?","My gear follows your standing with the Loners, not with the army or the corporation. Pick whichever side you like. I still sell.");
+NpcCopy("LM_smuggler_crimson","barman");
+NpcSetSpriteIdle("LM_smuggler_crimson","s_cc_standard_3_idle");
+NpcSetSpeaker("LM_smuggler_crimson","LM_smuggler_crimson_speaker");
+TraderCreate("LM_smuggler_crimson_trader","Loners");
+TraderSetFormatPages("LM_smuggler_crimson_trader",true);
+TraderSetMoney("LM_smuggler_crimson_trader",true);
+NpcSetTraderId("LM_smuggler_crimson","LM_smuggler_crimson_trader");
+NpcSetName("LM_smuggler_crimson","Crimson Smuggler");
+NpcSetWeapon("LM_smuggler_crimson","no_weapon");
+
+-- Equipment
+TraderAddItem("LM_smuggler_crimson_trader","armor_faction2_standard_0",5,200)
+TraderAddItem("LM_smuggler_crimson_trader","armor_faction2_0",5,350)
+TraderAddItem("LM_smuggler_crimson_trader","armor_faction2_recon",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","armor_faction2_1",5,550)
+TraderAddItem("LM_smuggler_crimson_trader","armor_faction2_hazard",5,650)
+TraderAddItem("LM_smuggler_crimson_trader","armor_faction2_2",5,800)
+TraderAddItem("LM_smuggler_crimson_trader","armor_faction2_heavy",5,900)
+TraderAddItem("LM_smuggler_crimson_trader","backpack_cc_1",5,200)
+TraderAddItem("LM_smuggler_crimson_trader","backpack_cc_2",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","backpack_cc_3",5,800)
+
+-- Ammo
+TraderAddItem("LM_smuggler_crimson_trader","ammo_556x45_m856a1",250,350)
+
+-- Pistol and SMG
+TraderAddItem("LM_smuggler_crimson_trader","mp5",5,200)
+TraderAddItem("LM_smuggler_crimson_trader","vector_9x19",5,350)
+TraderAddItem("LM_smuggler_crimson_trader","mp9_45",5,350)
+TraderAddItem("LM_smuggler_crimson_trader","aug_9x19",5,350)
+
+-- Shotgun
+TraderAddItem("LM_smuggler_crimson_trader","spas_12_1",5,450)
+
+-- Rifle
+TraderAddItem("LM_smuggler_crimson_trader","m4a1",5,350)
+TraderAddItem("LM_smuggler_crimson_trader","famas",5,350)
+TraderAddItem("LM_smuggler_crimson_trader","g36",5,350)
+TraderAddItem("LM_smuggler_crimson_trader","aug",5,350)
+TraderAddItem("LM_smuggler_crimson_trader","scar_l",5,400)
+
+-- Sniper and DMR
+TraderAddItem("LM_smuggler_crimson_trader","r700_1",5,200)
+TraderAddItem("LM_smuggler_crimson_trader","dvl",5,500)
+TraderAddItem("LM_smuggler_crimson_trader","m1a",5,550)
+
+-- Stock and Barrel
+TraderAddItem("LM_smuggler_crimson_trader","mod_aug_stock_desert",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_aug_stock_black",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_stock_3",5,250)
+TraderAddItem("LM_smuggler_crimson_trader","mod_g36_stock_2",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_g36_barrel_1",5,200)
+TraderAddItem("LM_smuggler_crimson_trader","mod_g36_stock_2_desert",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_stock_tactical_desert",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_stock_tactical_grey",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_stock_wm",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_stock_ctr_black",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_spas_stock",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_stock_prs",5,600)
+
+-- Magazine
+TraderAddItem("LM_smuggler_crimson_trader","mod_mp5_magazine_2",5,200)
+TraderAddItem("LM_smuggler_crimson_trader","mod_dvl_magazine_2",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_magazine_smoke",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_magazine_40_tan",5,600)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_magazine_cell",5,600)
+
+-- Handguard and Grip
+TraderAddItem("LM_smuggler_crimson_trader","mod_mp5_handguard_2",5,200)
+TraderAddItem("LM_smuggler_crimson_trader","mod_aug_handguard",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_grip_2",5,250)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_grip_ergo_tan",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_handguard_3",5,250)
+TraderAddItem("LM_smuggler_crimson_trader","mod_famas_handguard_1",5,200)
+TraderAddItem("LM_smuggler_crimson_trader","mod_g36_handguard_1",5,200)
+TraderAddItem("LM_smuggler_crimson_trader","mod_g36_handguard_2",5,600)
+TraderAddItem("LM_smuggler_crimson_trader","mod_g36_handguard_1_desert",5,200)
+TraderAddItem("LM_smuggler_crimson_trader","mod_g36_handguard_2_desert",5,600)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_handguard_qd_rail",5,650)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_handguard_mlok",5,650)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_handguard_kac",5,650)
+TraderAddItem("LM_smuggler_crimson_trader","mod_spas_handguard",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_handguard_2",5,200)
+TraderAddItem("LM_smuggler_crimson_trader","mod_m1a_handguard_2",5,600)
+TraderAddItem("LM_smuggler_crimson_trader","mod_scar_handguard_2",5,600)
+
+-- Attachment and Scope
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_brake_1",5,200)
+TraderAddItem("LM_smuggler_crimson_trader","mod_aug_scope",5,350)
+TraderAddItem("LM_smuggler_crimson_trader","mod_foregrip_6",5,300)
+TraderAddItem("LM_smuggler_crimson_trader","mod_scope_microdot",5,300)
+TraderAddItem("LM_smuggler_crimson_trader","mod_silencer_9x19_2",5,650)
+TraderAddItem("LM_smuggler_crimson_trader","mod_silencer_45_2",5,700)
+TraderAddItem("LM_smuggler_crimson_trader","mod_brake_45_comp",5,350)
+TraderAddItem("LM_smuggler_crimson_trader","mod_brake_556x45_pws",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_brake_556x45_linear",5,600)
+TraderAddItem("LM_smuggler_crimson_trader","mod_brake_556x45_triport",5,450)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_silencer_2",5,600)
+TraderAddItem("LM_smuggler_crimson_trader","mod_ar15_silencer_3",5,750)
+TraderAddItem("LM_smuggler_crimson_trader","mod_silencer_556x45_coil",5,750)
+TraderAddItem("LM_smuggler_crimson_trader","mod_scope_lpvo",5,600)

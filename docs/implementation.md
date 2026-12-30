@@ -82,3 +82,16 @@ Rule: add combat gear from game updates only when no vanilla trader sells it and
 | 1000 | `armor_horizon_boss`, `nw_krampus_gift` |
 
 Official patch notes date most of these to the Armoury (2025-09), Rotking (2025-11), Phantom (2026-06), and Nuclear Winter (2026-12) updates. The Dvornik items (`hunt12`, `armor_boss_condo`) are not named in the notes; treating them as recent additions is an inference. Static checks only; the new entries have not been runtime-tested.
+
+## Trader Overhaul (2026-12-31, Game 1.5.2)
+
+- `scripts/smugglers.script` adds NPCs `LM_smuggler_green` (690, 1290) and `LM_smuggler_crimson` (660, 1300), each with a `_speaker` and a Loner-linked `_trader`. They are copied from `barman` and spawned on `enter_hub`.
+- Stock rule: items only that faction's trader sells and `LM` does not. Left out: quest items, consumables, and attachments worth less than 2,000 (factory parts).
+- Gate rule for anything a vanilla trader sells: the lowest vanilla level, rounded up to 50. Minimum 300 at `LM`, 200 at the smugglers. Quest-gated and hidden-trader items (.50 BMG, M82, end-game armor and backpack) keep their own gates. Eight `LM`-only parts were aligned with the weapon or ammunition they belong to.
+- This changed 81 of the 133 published gates: 45 up, 36 down. AA-12 returns to a late gate (850), reversing the 1.1.0 reduction.
+
+### Shop page capacity
+
+The engine lays out each trader page on a grid 8 cells wide and 11 high, first fit in script order, and silently drops items that do not fit. A simulation using the game's sprite sizes reproduced all 133 saved item positions exactly. It showed that the previous commit's `ak_74_voss` did not fit; rifles are now ordered so that all ten do. The `LM` rifle page is full (80 of 88 cells, no room for another rifle). Re-check capacity whenever stock is added.
+
+Static checks and the layout simulation pass. NPC appearance, positions, dialogue, and trading are not runtime-tested.

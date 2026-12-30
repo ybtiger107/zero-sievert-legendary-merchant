@@ -4,6 +4,9 @@ ScriptExecute("scripts/npcs.script");
 -- Create Legendary Merchant trades
 ScriptExecute("scripts/trades.script");
 
+-- Create smugglers for faction-locked gear
+ScriptExecute("scripts/smugglers.script");
+
 -- Create Legendary Merchant quests
 ScriptExecute("scripts/quests.script");
 
@@ -13,4 +16,6 @@ EventAssignFunction("enter_hub",func() {
 	NpcSpawn("LM",720,1290)
 	NpcSetSpeaker("LM","LM_speaker");
 	NpcSetTraderId("LM","LM_trader");
+	NpcSpawn("LM_smuggler_green",690,1290)
+	NpcSpawn("LM_smuggler_crimson",660,1300)
 });
