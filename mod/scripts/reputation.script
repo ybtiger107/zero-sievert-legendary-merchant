@@ -65,18 +65,20 @@ EventAssignFunction("item_sold",func(item_id,quantity,trader_id) {
 	}
 });
 
--- Daily quests only. The game names them daily_quest_0, daily_quest_1 and so on,
--- one per slot of the daily quest giver, who has 15 slots.
+-- Quests: 10 for a daily quest, 5 for any other. The game names daily quests
+-- daily_quest_0, daily_quest_1 and so on, one per slot of the daily quest giver,
+-- who has 15 slots.
 EventAssignFunction("quest_completed",func(quest_id) {
+	let amount = 5;
 	let slot = 0;
 	while (slot < 15) {
 		if (quest_id == "daily_quest_" + String(slot)) {
-			let add_reputation = ScriptGet("LegendaryMerchant3472098846AddReputation");
-			add_reputation(10);
-			return;
+			amount = 10;
 		}
 		slot += 1;
 	}
+	let add_reputation = ScriptGet("LegendaryMerchant3472098846AddReputation");
+	add_reputation(amount);
 });
 
 -- The shop unlocks items by the player's standing with the faction of the NPC

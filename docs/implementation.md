@@ -101,7 +101,7 @@ Static checks and the layout simulation pass. NPC appearance, positions, dialogu
 `scripts/reputation.script` creates the faction `Legendary Merchant` on `enter_hub`; all three stocks belong to it. It must not be created while scripts load: mods load at the main menu, where no faction exists yet.
 
 - Starts at 0 in every save, also in saves that used Loner gates before. The value is stored per save slot in FileData (`lm_3472098846_reputation`) and put into the faction on `enter_hub`.
-- Raised by buying (base value x 0.0003), selling (base value x 0.000075) and completed daily quests (+10 each, matched by the IDs `daily_quest_0` to `daily_quest_14`). About 3.3 million roubles of purchases, or 100 daily quests, reach 1,000.
+- Raised by buying (base value x 0.0003), selling (base value x 0.000075) and completed quests: +10 for a daily quest (IDs `daily_quest_0` to `daily_quest_14`), +5 for any other. About 3.3 million roubles of purchases, or 100 daily quests, reach 1,000.
 - The engine uses the NPC's faction, not the trader's, for two things: trade reputation goes to the faction in the NPC definition, and shop locks compare against the faction of the NPC instance. The definition is `All Friend`, so trades no longer raise Loner reputation and a standing of 0 cannot make him hostile. The instance switches to `Legendary Merchant` only while his shop is open. This sets the undocumented instance variable `faction`.
 - The game's reputation screen has a fixed faction list, so the merchant's greeting shows the value.
 

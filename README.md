@@ -17,7 +17,7 @@ Players meet an exceptional retired hunter near the Conductor, build a reputatio
 ## Gameplay / Functional Loop
 
 1. Find the merchant outside the bunker near the Conductor.
-2. Raise the merchant's own reputation, from 0, by trading with him, finishing daily quests, or bringing him stacks of blue cigarettes, a job that can be repeated without limit.
+2. Raise the merchant's own reputation, from 0, by trading with him, finishing quests, or bringing him stacks of blue cigarettes, a job that can be repeated without limit.
 3. Spend rubles on increasingly rare items as reputation gates are met.
 4. Use the catalog as an alternative to repeated boss or faction farming.
 
@@ -33,7 +33,7 @@ Players meet an exceptional retired hunter near the Conductor, build a reputatio
 - The merchant provides an alternate acquisition route for rare items, not free access.
 - Stronger and rarer items remain meaningfully gated by price and reputation.
 - The merchant remains accessible near the Conductor, outside the bunker interior.
-- Ordinary vanilla progression remains useful because every finished daily quest also raises the merchant's reputation.
+- Ordinary vanilla progression remains useful because every finished quest also raises the merchant's reputation.
 - Catalog changes are balance/content decisions; accidental omissions or stale IDs are not product requirements.
 
 ## Balance and Progression
