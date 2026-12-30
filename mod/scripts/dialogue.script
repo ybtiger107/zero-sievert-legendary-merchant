@@ -38,7 +38,7 @@ ScriptExpose("LegendaryMerchant3472098846OpenStocks",func() {
 	PickerOpen({
 		title : "What should I put out?",
 		tiles : [
-			{ id : "main", name : "Legendary", sprite : "s_item_armor_end_game", locked : stock == "main" },
+			{ id : "main", name : "Legendary", sprite : "s_hunter_cyclops_idle", locked : stock == "main" },
 			{ id : "green", name : "Green Army", sprite : "s_ga_standard_3_idle", locked : stock == "green" },
 			{ id : "crimson", name : "Crimson", sprite : "s_cc_standard_3_idle", locked : stock == "crimson" }
 		],

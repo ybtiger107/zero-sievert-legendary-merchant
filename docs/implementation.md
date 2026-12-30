@@ -132,6 +132,7 @@ Static checks only; reputation gain, saving and slot separation are not runtime-
 
 - Stock choice and jobs open the engine's `PickerOpen` screen. The stock already on show is locked: swapping a merchant with himself would move him out of sight.
 - The greeting shows a line per reputation tier (0, 200, 600, 1000) and the value. The engine copies greetings to an NPC when it is created, so the script also updates the undocumented instance array `text_hello`.
+- The job reads the bag only. The API can change the stash only by rewriting a whole page, which resets the fire mode of guns on it and cuts stacks above the item's limit, so stash cigarettes are left alone on purpose.
 - Job: a full stack (5) of `blue_cigarettes` from the bag gives +75, without limit until reputation is full. No vanilla trader sells them; they are rare or epic loot worth 25,000 a stack. Fourteen stacks reach 1,000, against about 3.3 million roubles of purchases.
 - It is not a native quest and does not appear in the PDA. The engine records a completed mod quest for good with no way to reset it, and keeps quest offers per NPC ID, so the three stocks could not share one.
 
