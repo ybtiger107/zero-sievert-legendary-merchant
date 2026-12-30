@@ -28,7 +28,7 @@ create_speaker("LM_speaker","Legendary");
 create_speaker("LM_green_speaker","Green Army");
 create_speaker("LM_crimson_speaker","Crimson");
 
--- Tiles for the stock choice: soldiers wearing the crystal backpack, like the
+-- Tiles for the stock choice: faction Cyclops with the crystal backpack, like the
 -- merchant's own sprite. A tile takes one sprite, so the backpack is part of it.
 SpriteLoad("lm_stock_green","npcs/lm_stock_green.png",2,false,8,8);
 SpriteLoad("lm_stock_crimson","npcs/lm_stock_crimson.png",2,false,8,8);
