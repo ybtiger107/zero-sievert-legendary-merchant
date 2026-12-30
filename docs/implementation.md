@@ -131,6 +131,7 @@ Static checks only; reputation gain, saving and slot separation are not runtime-
 `scripts/dialogue.script` gives all three stocks the same five choices: `Trade - <stock>`, `Any work for me?`, `Show me other gear.`, questions, `Bye.` The first line names the stock on show.
 
 - Stock choice and jobs open the engine's `PickerOpen` screen. The stock already on show is locked: swapping a merchant with himself would move him out of sight.
+- The stock tiles show characters with the crystal backpack. Legendary uses the merchant's own hand-drawn sprite. `npcs/lm_stock_green.png` and `npcs/lm_stock_crimson.png` are composed from the game's `s_ga_standard_3_idle`, `s_cc_standard_3_idle` and `s_item_backpack_end_game_game` the way the engine draws an NPC's backpack: behind the body, one pixel lower on the second frame.
 - The greeting shows a line per reputation tier (0, 200, 600, 1000) and the value. The engine copies greetings to an NPC when it is created, so the script also updates the undocumented instance array `text_hello`.
 - The job reads the bag only. The API can change the stash only by rewriting a whole page, which resets the fire mode of guns on it and cuts stacks above the item's limit, so stash cigarettes are left alone on purpose.
 - Job: a full stack (5) of `blue_cigarettes` from the bag gives +75, without limit until reputation is full. No vanilla trader sells them; they are rare or epic loot worth 25,000 a stack. Fourteen stacks reach 1,000, against about 3.3 million roubles of purchases.

@@ -28,6 +28,11 @@ create_speaker("LM_speaker","Legendary");
 create_speaker("LM_green_speaker","Green Army");
 create_speaker("LM_crimson_speaker","Crimson");
 
+-- Tiles for the stock choice: soldiers wearing the crystal backpack, like the
+-- merchant's own sprite. A tile takes one sprite, so the backpack is part of it.
+SpriteLoad("lm_stock_green","npcs/lm_stock_green.png",2,false,8,8);
+SpriteLoad("lm_stock_crimson","npcs/lm_stock_crimson.png",2,false,8,8);
+
 -- Choose the stock on show. The stock already out cannot be picked.
 ScriptExpose("LegendaryMerchant3472098846OpenStocks",func() {
 	let player = GetInstanceOfObject("obj_player");
@@ -39,8 +44,8 @@ ScriptExpose("LegendaryMerchant3472098846OpenStocks",func() {
 		title : "What should I put out?",
 		tiles : [
 			{ id : "main", name : "Legendary", sprite : "s_hunter_cyclops_idle", locked : stock == "main" },
-			{ id : "green", name : "Green Army", sprite : "s_ga_standard_3_idle", locked : stock == "green" },
-			{ id : "crimson", name : "Crimson", sprite : "s_cc_standard_3_idle", locked : stock == "crimson" }
+			{ id : "green", name : "Green Army", sprite : "lm_stock_green", locked : stock == "green" },
+			{ id : "crimson", name : "Crimson", sprite : "lm_stock_crimson", locked : stock == "crimson" }
 		],
 		on_pick : func(tile_id,tab_id,coat_id) {
 			let player = GetInstanceOfObject("obj_player");
