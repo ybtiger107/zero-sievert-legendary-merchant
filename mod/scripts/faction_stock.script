@@ -1,8 +1,8 @@
 -- Faction stock, shown by the one merchant the player sees.
 --
 -- A shop page is 8x11 cells and silently drops items that do not fit, so the
--- faction exclusives need traders of their own. LM_green and LM_crimson look
--- like LM and wait out of sight. Choosing a stock (dialogue.script) swaps which of
+-- faction exclusives need traders of their own. LM_green and LM_crimson wear
+-- their faction's Cyclops suit (sprites from dialogue.script) and wait out of sight. Choosing a stock (dialogue.script) swaps which of
 -- the three stands at the merchant's spot. The engine keeps and saves each
 -- stock natively.
 --
@@ -29,6 +29,7 @@ ScriptExpose("LegendaryMerchant3472098846ShowStock",func(_npc,stock) {
 
 -- Green Army stock
 NpcCopy("LM_green","LM");
+NpcSetSpriteIdle("LM_green","lm_stock_green");
 NpcSetSpeaker("LM_green","LM_green_speaker");
 TraderCreate("LM_green_trader","Legendary Merchant");
 TraderSetFormatPages("LM_green_trader",true);
@@ -134,6 +135,7 @@ TraderAddItem("LM_green_trader","mod_brake_762x54r",5,250)
 
 -- Crimson stock
 NpcCopy("LM_crimson","LM");
+NpcSetSpriteIdle("LM_crimson","lm_stock_crimson");
 NpcSetSpeaker("LM_crimson","LM_crimson_speaker");
 TraderCreate("LM_crimson_trader","Legendary Merchant");
 TraderSetFormatPages("LM_crimson_trader",true);
