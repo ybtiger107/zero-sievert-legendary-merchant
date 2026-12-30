@@ -21,7 +21,7 @@ let create_speaker = func(speaker_id,stock_name) {
 	SpeakerAddDialogueChoice(speaker_id,DIALOGUE_TYPE_question,"I have some questions.");
 	SpeakerAddDialogueChoice(speaker_id,DIALOGUE_TYPE_back,"Bye.");
 	SpeakerAddQuestion(speaker_id,"Who are you exactly?","I am a legendary hunter. But I have accumulated too many rubles and items, so I came out to sell them. I never deal with ordinary items, but with very rare items.");
-	SpeakerAddQuestion(speaker_id,"How do I earn your trust?","Trade with me and finish jobs for anyone in the bunker, and word gets around. The better I know you, the rarer the gear I bring out. And by the way, I like blue cigarettes. Bring me a full stack, as often as you like.");
+	SpeakerAddQuestion(speaker_id,"How do I earn your trust?","Trade with me and finish daily quests, and word gets around. The better I know you, the rarer the gear I bring out. And by the way, I like blue cigarettes. Bring me a full stack, as often as you like.");
 	SpeakerAddQuestion(speaker_id,"Where did you get faction gear?","Crates go missing from Green Army and Crimson depots, and I find them. Handy if you signed up with the other side. I only care how well I know you.");
 };
 create_speaker("LM_speaker","Legendary");
