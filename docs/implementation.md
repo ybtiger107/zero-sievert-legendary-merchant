@@ -98,7 +98,7 @@ Static checks and the layout simulation pass. NPC appearance, positions, dialogu
 
 ## Own Reputation and Gate Scale (2026-12-31, Game 1.5.2)
 
-`scripts/reputation.script` creates the faction `Legendary Merchant`; all three stocks belong to it.
+`scripts/reputation.script` creates the faction `Legendary Merchant` on `enter_hub`; all three stocks belong to it. It must not be created while scripts load: mods load at the main menu, where no faction exists yet.
 
 - Starts at 0 in every save, also in saves that used Loner gates before. The value is stored per save slot in FileData (`lm_3472098846_reputation`) and put into the faction on `enter_hub`.
 - Raised by buying (base value x 0.0003), selling (base value x 0.000075) and any completed quest (+10). About 3.3 million roubles of purchases, or 100 quests, reach 1,000.

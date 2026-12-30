@@ -7,14 +7,16 @@
 -- The structure is changed in place and the game writes it with its own saves,
 -- so a long list of sold items does not cause one disk write per item.
 
-if (FactionExists("Legendary Merchant") == false) {
-	FactionCreate("Legendary Merchant");
-	FactionSetName("Legendary Merchant","Legendary Merchant");
-	FactionSetRelationship("Legendary Merchant","Player",0);
-}
+--
+-- Do not touch factions while scripts load. Mods load at the main menu, before
+-- a save provides any faction, and naming a missing one stops the mod loader.
 
--- Put the saved value into the faction. Called on every Hub entry.
+-- Create the faction if needed and put the saved value into it. Called on every
+-- Hub entry and again when a conversation with the merchant starts.
 ScriptExpose("LegendaryMerchant3472098846LoadReputation",func() {
+	if (FactionExists("Player") == false) {
+		return;
+	}
 	let state = FileDataRead("lm_3472098846_reputation");
 	if (state == undefined) {
 		FileDataWrite("lm_3472098846_reputation",{ version : 1, value : 0 });
@@ -61,4 +63,11 @@ EventAssignFunction("item_sold",func(item_id,quantity,trader_id) {
 EventAssignFunction("quest_completed",func(quest_id) {
 	let add_reputation = ScriptGet("LegendaryMerchant3472098846AddReputation");
 	add_reputation(10);
+});
+
+EventAssignFunction("dialogue_started",func(npc_instance,speaker_id) {
+	if (speaker_id == "LM_speaker" or speaker_id == "LM_green_speaker" or speaker_id == "LM_crimson_speaker") {
+		let load_reputation = ScriptGet("LegendaryMerchant3472098846LoadReputation");
+		load_reputation();
+	}
 });
