@@ -85,9 +85,10 @@ Official patch notes date most of these to the Armoury (2025-09), Rotking (2025-
 
 ## Trader Overhaul (2026-12-31, Game 1.5.2)
 
-- `scripts/smugglers.script` adds NPCs `LM_smuggler_green` (690, 1290) and `LM_smuggler_crimson` (660, 1300), each with a `_speaker` and a Loner-linked `_trader`. They are copied from `barman` and spawned on `enter_hub`.
+- The player sees one merchant. `scripts/faction_stock.script` defines `LM_green` and `LM_crimson`, copies of `LM` with their own speaker and Loner-linked trader. All three spawn on `enter_hub`; the two not on show wait at (1300, 1400) and (1340, 1400), inside the solid block east of the tracks, kept awake with `NpcKeepActive`. A `SpeakerAddDialogueAction` choice swaps which one stands at (720, 1290) with `NpcTeleport`. The conversation closes, so the player talks again to trade.
+- This needs Mod API 5. It uses documented functions plus mod-named variables on the NPC instances. An earlier version used two visible smugglers.
 - Stock rule: items only that faction's trader sells and `LM` does not. Left out: quest items, consumables, and attachments worth less than 2,000 (factory parts).
-- Gate rule for anything a vanilla trader sells: the lowest vanilla level, rounded up to 50. Minimum 300 at `LM`, 200 at the smugglers. Quest-gated and hidden-trader items (.50 BMG, M82, end-game armor and backpack) keep their own gates. Eight `LM`-only parts were aligned with the weapon or ammunition they belong to.
+- Gate rule for anything a vanilla trader sells: the lowest vanilla level, rounded up to 50. Minimum 300 for `LM` stock, 200 for faction stock. Quest-gated and hidden-trader items (.50 BMG, M82, end-game armor and backpack) keep their own gates. Eight `LM`-only parts were aligned with the weapon or ammunition they belong to.
 - This changed 81 of the 133 published gates: 45 up, 36 down. AA-12 returns to a late gate (850), reversing the 1.1.0 reduction.
 
 ### Shop page capacity

@@ -1,0 +1,271 @@
+-- Faction stock, shown by the one merchant the player sees.
+--
+-- A shop page is 8x11 cells and silently drops items that do not fit, so the
+-- faction exclusives need traders of their own. LM_green and LM_crimson look
+-- like LM and wait out of sight. Choosing a stock in dialogue swaps which of
+-- the three stands at the merchant's spot. The engine keeps and saves each
+-- stock natively.
+--
+-- Stock is gear that only one faction trader sells, gated by Loner reputation
+-- at the level that faction asks, so joining a side does not lock out the
+-- other side's gear. This file must run after npcs.script, which creates LM.
+
+-- Move the chosen merchant to the visible spot and the current one away.
+ScriptExpose("LegendaryMerchant3472098846ShowStock",func(_npc,stock) {
+	let next = _npc.lm_3472098846_main;
+	if (stock == "green") {
+		next = _npc.lm_3472098846_green;
+	}
+	if (stock == "crimson") {
+		next = _npc.lm_3472098846_crimson;
+	}
+	if (next == undefined) {
+		return;
+	}
+	if (NpcTeleport(next,720,1290)) {
+		NpcTeleport(_npc,1300,1400);
+	}
+});
+
+SpeakerAddDialogueAction("LM_speaker","Put out Green Army gear.",func(_npc) {
+	let show_stock = ScriptGet("LegendaryMerchant3472098846ShowStock");
+	show_stock(_npc,"green");
+});
+SpeakerAddDialogueAction("LM_speaker","Put out Crimson gear.",func(_npc) {
+	let show_stock = ScriptGet("LegendaryMerchant3472098846ShowStock");
+	show_stock(_npc,"crimson");
+});
+
+-- Green Army stock
+SpeakerCreate("LM_green_speaker");
+SpeakerSetMoves("LM_green_speaker",false);
+SpeakerAddDialogueChoice("LM_green_speaker",DIALOGUE_TYPE_back,"Bye.");
+SpeakerAddDialogueChoice("LM_green_speaker",DIALOGUE_TYPE_trade,"Trade (Green Army gear)");
+SpeakerAddDialogueAction("LM_green_speaker","Put out your legendary gear again.",func(_npc) {
+	let show_stock = ScriptGet("LegendaryMerchant3472098846ShowStock");
+	show_stock(_npc,"main");
+});
+SpeakerAddDialogueAction("LM_green_speaker","Put out Crimson gear.",func(_npc) {
+	let show_stock = ScriptGet("LegendaryMerchant3472098846ShowStock");
+	show_stock(_npc,"crimson");
+});
+SpeakerAddDialogueChoice("LM_green_speaker",DIALOGUE_TYPE_question,"I have some questions.");
+SpeakerAddQuestion("LM_green_speaker","Where did you get Green Army gear?","Crates go missing from their depot, and I find them. Handy if you signed up with Crimson. I only care how the Loners see you.");
+NpcCopy("LM_green","LM");
+NpcSetSpeaker("LM_green","LM_green_speaker");
+TraderCreate("LM_green_trader","Loners");
+TraderSetFormatPages("LM_green_trader",true);
+TraderSetMoney("LM_green_trader",true);
+NpcSetTraderId("LM_green","LM_green_trader");
+NpcSetName("LM_green","Legendary Merchant (Green Army)");
+
+-- Equipment
+TraderAddItem("LM_green_trader","armor_faction1_standard_0",5,200)
+TraderAddItem("LM_green_trader","armor_faction1_0",5,350)
+TraderAddItem("LM_green_trader","armor_faction1_recon",5,450)
+TraderAddItem("LM_green_trader","armor_faction1_1",5,550)
+TraderAddItem("LM_green_trader","armor_faction1_hazard",5,650)
+TraderAddItem("LM_green_trader","armor_faction1_2",5,800)
+TraderAddItem("LM_green_trader","armor_faction1_heavy",5,900)
+TraderAddItem("LM_green_trader","backpack_ga_1",5,200)
+TraderAddItem("LM_green_trader","backpack_ga_2",5,450)
+TraderAddItem("LM_green_trader","backpack_ga_3",5,800)
+
+-- Ammo
+TraderAddItem("LM_green_trader","ammo_9x39",250,250)
+TraderAddItem("LM_green_trader","ammo_127x55_hp",250,450)
+
+-- Pistol and SMG
+TraderAddItem("LM_green_trader","aps",5,350)
+TraderAddItem("LM_green_trader","p90",5,600)
+TraderAddItem("LM_green_trader","tt_tokarev",5,200)
+TraderAddItem("LM_green_trader","pp19_bizon",5,200)
+TraderAddItem("LM_green_trader","sr3mp",5,600)
+
+-- Shotgun
+TraderAddItem("LM_green_trader","mp153",5,350)
+TraderAddItem("LM_green_trader","saiga12",5,550)
+
+-- Rifle
+TraderAddItem("LM_green_trader","akm",5,250)
+TraderAddItem("LM_green_trader","adar",5,250)
+TraderAddItem("LM_green_trader","ak_12",5,650)
+TraderAddItem("LM_green_trader","ak_15",5,750)
+TraderAddItem("LM_green_trader","ak_101",5,600)
+TraderAddItem("LM_green_trader","groza_1",5,550)
+TraderAddItem("LM_green_trader","ak_9",5,350)
+
+-- Sniper and DMR
+TraderAddItem("LM_green_trader","sv98_1",5,450)
+TraderAddItem("LM_green_trader","tapco",5,450)
+TraderAddItem("LM_green_trader","svd",5,600)
+TraderAddItem("LM_green_trader","avt_40",5,550)
+TraderAddItem("LM_green_trader","svt_40",5,500)
+
+-- Stock and Barrel
+TraderAddItem("LM_green_trader","mod_ak74_stock_2",5,250)
+TraderAddItem("LM_green_trader","mod_svd_stock_3",5,800)
+TraderAddItem("LM_green_trader","mod_mk47_barrel_1",5,450)
+
+-- Magazine
+TraderAddItem("LM_green_trader","mod_val_magazine_30_poly",5,600)
+TraderAddItem("LM_green_trader","mod_pp91_magazine_2",5,200)
+TraderAddItem("LM_green_trader","mod_sks_magazine_20",5,250)
+TraderAddItem("LM_green_trader","mod_saiga_12_magazine10",5,650)
+TraderAddItem("LM_green_trader","mod_svd_magazine_2",5,650)
+TraderAddItem("LM_green_trader","mod_ak101_magazine_tactical",5,250)
+TraderAddItem("LM_green_trader","mod_groza_magazine_30",5,400)
+TraderAddItem("LM_green_trader","mod_svt_magazine_15",5,550)
+
+-- Handguard and Grip
+TraderAddItem("LM_green_trader","mod_ak_wooden_grip",5,200)
+TraderAddItem("LM_green_trader","mod_ak_wooden_grip_rail",5,200)
+TraderAddItem("LM_green_trader","mod_ak74u_handguard_1",5,200)
+TraderAddItem("LM_green_trader","mod_sks_handguard_1",5,250)
+TraderAddItem("LM_green_trader","mod_ak74_handguard_2_b",5,250)
+TraderAddItem("LM_green_trader","mod_pp91_handguard",5,200)
+TraderAddItem("LM_green_trader","mod_svd_handguard_2",5,700)
+TraderAddItem("LM_green_trader","mod_saiga_12_handguard_2",5,550)
+TraderAddItem("LM_green_trader","mod_saiga_12_handguard_4",5,800)
+TraderAddItem("LM_green_trader","mod_ak74u_handguard_2",5,200)
+TraderAddItem("LM_green_trader","mod_p90_handguard",5,600)
+TraderAddItem("LM_green_trader","mod_tapco_handguard_2",5,550)
+TraderAddItem("LM_green_trader","mod_ak74_handguard_3",5,550)
+TraderAddItem("LM_green_trader","mod_ak74_handguard_zhukov_desert",5,550)
+TraderAddItem("LM_green_trader","mod_ak74_handguard_moe_grey",5,250)
+TraderAddItem("LM_green_trader","mod_groza_handguard_1",5,250)
+TraderAddItem("LM_green_trader","mod_groza_handguard_2",5,450)
+TraderAddItem("LM_green_trader","mod_svt_handguard",5,500)
+TraderAddItem("LM_green_trader","mod_9a91_handguard_rail",5,250)
+
+-- Attachment and Scope
+TraderAddItem("LM_green_trader","mod_silencer_9x39",5,450)
+TraderAddItem("LM_green_trader","mod_scope_pu",5,200)
+TraderAddItem("LM_green_trader","mod_scope_pso",5,200)
+TraderAddItem("LM_green_trader","mod_foregrip_4",5,250)
+TraderAddItem("LM_green_trader","mod_foregrip_vertical_tan",5,250)
+TraderAddItem("LM_green_trader","mod_foregrip_2",5,250)
+TraderAddItem("LM_green_trader","mod_laser_box_tan",5,200)
+TraderAddItem("LM_green_trader","mod_silencer_762x54r_2",5,800)
+TraderAddItem("LM_green_trader","mod_groza_barrel_2",5,550)
+TraderAddItem("LM_green_trader","mod_silencer_9x39_long",5,700)
+TraderAddItem("LM_green_trader","mod_ash12_silencer_1",5,700)
+TraderAddItem("LM_green_trader","mod_silencer_545x39_pbs",5,500)
+TraderAddItem("LM_green_trader","mod_brake_545x39_pws",5,450)
+TraderAddItem("LM_green_trader","mod_brake_762x54r",5,400)
+
+
+-- Crimson stock
+SpeakerCreate("LM_crimson_speaker");
+SpeakerSetMoves("LM_crimson_speaker",false);
+SpeakerAddDialogueChoice("LM_crimson_speaker",DIALOGUE_TYPE_back,"Bye.");
+SpeakerAddDialogueChoice("LM_crimson_speaker",DIALOGUE_TYPE_trade,"Trade (Crimson gear)");
+SpeakerAddDialogueAction("LM_crimson_speaker","Put out your legendary gear again.",func(_npc) {
+	let show_stock = ScriptGet("LegendaryMerchant3472098846ShowStock");
+	show_stock(_npc,"main");
+});
+SpeakerAddDialogueAction("LM_crimson_speaker","Put out Green Army gear.",func(_npc) {
+	let show_stock = ScriptGet("LegendaryMerchant3472098846ShowStock");
+	show_stock(_npc,"green");
+});
+SpeakerAddDialogueChoice("LM_crimson_speaker",DIALOGUE_TYPE_question,"I have some questions.");
+SpeakerAddQuestion("LM_crimson_speaker","Where did you get Crimson gear?","Crates go missing from their depot, and I find them. Handy if you signed up with the Green Army. I only care how the Loners see you.");
+NpcCopy("LM_crimson","LM");
+NpcSetSpeaker("LM_crimson","LM_crimson_speaker");
+TraderCreate("LM_crimson_trader","Loners");
+TraderSetFormatPages("LM_crimson_trader",true);
+TraderSetMoney("LM_crimson_trader",true);
+NpcSetTraderId("LM_crimson","LM_crimson_trader");
+NpcSetName("LM_crimson","Legendary Merchant (Crimson)");
+
+-- Equipment
+TraderAddItem("LM_crimson_trader","armor_faction2_standard_0",5,200)
+TraderAddItem("LM_crimson_trader","armor_faction2_0",5,350)
+TraderAddItem("LM_crimson_trader","armor_faction2_recon",5,450)
+TraderAddItem("LM_crimson_trader","armor_faction2_1",5,550)
+TraderAddItem("LM_crimson_trader","armor_faction2_hazard",5,650)
+TraderAddItem("LM_crimson_trader","armor_faction2_2",5,800)
+TraderAddItem("LM_crimson_trader","armor_faction2_heavy",5,900)
+TraderAddItem("LM_crimson_trader","backpack_cc_1",5,200)
+TraderAddItem("LM_crimson_trader","backpack_cc_2",5,450)
+TraderAddItem("LM_crimson_trader","backpack_cc_3",5,800)
+
+-- Ammo
+TraderAddItem("LM_crimson_trader","ammo_556x45_m856a1",250,350)
+
+-- Pistol and SMG
+TraderAddItem("LM_crimson_trader","mp5",5,200)
+TraderAddItem("LM_crimson_trader","vector_9x19",5,350)
+TraderAddItem("LM_crimson_trader","mp9_45",5,350)
+TraderAddItem("LM_crimson_trader","aug_9x19",5,350)
+
+-- Shotgun
+TraderAddItem("LM_crimson_trader","spas_12_1",5,450)
+
+-- Rifle
+TraderAddItem("LM_crimson_trader","m4a1",5,350)
+TraderAddItem("LM_crimson_trader","famas",5,350)
+TraderAddItem("LM_crimson_trader","g36",5,350)
+TraderAddItem("LM_crimson_trader","aug",5,350)
+TraderAddItem("LM_crimson_trader","scar_l",5,400)
+
+-- Sniper and DMR
+TraderAddItem("LM_crimson_trader","r700_1",5,200)
+TraderAddItem("LM_crimson_trader","dvl",5,500)
+TraderAddItem("LM_crimson_trader","m1a",5,550)
+
+-- Stock and Barrel
+TraderAddItem("LM_crimson_trader","mod_aug_stock_desert",5,450)
+TraderAddItem("LM_crimson_trader","mod_aug_stock_black",5,450)
+TraderAddItem("LM_crimson_trader","mod_ar15_stock_3",5,250)
+TraderAddItem("LM_crimson_trader","mod_g36_stock_2",5,450)
+TraderAddItem("LM_crimson_trader","mod_g36_barrel_1",5,200)
+TraderAddItem("LM_crimson_trader","mod_g36_stock_2_desert",5,450)
+TraderAddItem("LM_crimson_trader","mod_ar15_stock_tactical_desert",5,450)
+TraderAddItem("LM_crimson_trader","mod_ar15_stock_tactical_grey",5,450)
+TraderAddItem("LM_crimson_trader","mod_ar15_stock_wm",5,450)
+TraderAddItem("LM_crimson_trader","mod_ar15_stock_ctr_black",5,450)
+TraderAddItem("LM_crimson_trader","mod_spas_stock",5,450)
+TraderAddItem("LM_crimson_trader","mod_ar15_stock_prs",5,600)
+
+-- Magazine
+TraderAddItem("LM_crimson_trader","mod_mp5_magazine_2",5,200)
+TraderAddItem("LM_crimson_trader","mod_dvl_magazine_2",5,450)
+TraderAddItem("LM_crimson_trader","mod_ar15_magazine_smoke",5,450)
+TraderAddItem("LM_crimson_trader","mod_ar15_magazine_40_tan",5,600)
+TraderAddItem("LM_crimson_trader","mod_ar15_magazine_cell",5,600)
+
+-- Handguard and Grip
+TraderAddItem("LM_crimson_trader","mod_mp5_handguard_2",5,200)
+TraderAddItem("LM_crimson_trader","mod_aug_handguard",5,450)
+TraderAddItem("LM_crimson_trader","mod_ar15_grip_2",5,250)
+TraderAddItem("LM_crimson_trader","mod_ar15_grip_ergo_tan",5,450)
+TraderAddItem("LM_crimson_trader","mod_ar15_handguard_3",5,250)
+TraderAddItem("LM_crimson_trader","mod_famas_handguard_1",5,200)
+TraderAddItem("LM_crimson_trader","mod_g36_handguard_1",5,200)
+TraderAddItem("LM_crimson_trader","mod_g36_handguard_2",5,600)
+TraderAddItem("LM_crimson_trader","mod_g36_handguard_1_desert",5,200)
+TraderAddItem("LM_crimson_trader","mod_g36_handguard_2_desert",5,600)
+TraderAddItem("LM_crimson_trader","mod_ar15_handguard_qd_rail",5,650)
+TraderAddItem("LM_crimson_trader","mod_ar15_handguard_mlok",5,650)
+TraderAddItem("LM_crimson_trader","mod_ar15_handguard_kac",5,650)
+TraderAddItem("LM_crimson_trader","mod_spas_handguard",5,450)
+TraderAddItem("LM_crimson_trader","mod_ar15_handguard_2",5,200)
+TraderAddItem("LM_crimson_trader","mod_m1a_handguard_2",5,600)
+TraderAddItem("LM_crimson_trader","mod_scar_handguard_2",5,600)
+
+-- Attachment and Scope
+TraderAddItem("LM_crimson_trader","mod_ar15_brake_1",5,200)
+TraderAddItem("LM_crimson_trader","mod_aug_scope",5,350)
+TraderAddItem("LM_crimson_trader","mod_foregrip_6",5,300)
+TraderAddItem("LM_crimson_trader","mod_scope_microdot",5,300)
+TraderAddItem("LM_crimson_trader","mod_silencer_9x19_2",5,650)
+TraderAddItem("LM_crimson_trader","mod_silencer_45_2",5,700)
+TraderAddItem("LM_crimson_trader","mod_brake_45_comp",5,350)
+TraderAddItem("LM_crimson_trader","mod_brake_556x45_pws",5,450)
+TraderAddItem("LM_crimson_trader","mod_brake_556x45_linear",5,600)
+TraderAddItem("LM_crimson_trader","mod_brake_556x45_triport",5,450)
+TraderAddItem("LM_crimson_trader","mod_ar15_silencer_2",5,600)
+TraderAddItem("LM_crimson_trader","mod_ar15_silencer_3",5,750)
+TraderAddItem("LM_crimson_trader","mod_silencer_556x45_coil",5,750)
+TraderAddItem("LM_crimson_trader","mod_scope_lpvo",5,600)

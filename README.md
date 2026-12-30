@@ -26,7 +26,7 @@ Players meet an exceptional retired hunter near the Conductor, build Loner reput
 - Custom merchant NPC, dialogue, sprite, and trader inventory.
 - Large catalog of keys, armor, backpacks, ammunition, weapons, magazines, attachments, and grenades.
 - Reputation requirements per item and selected value adjustments.
-- Two smugglers beside the merchant who sell Green Army and Crimson Corporation exclusives for Loner reputation, so joining one side does not lock out the other side's gear.
+- The merchant can put out Green Army or Crimson Corporation exclusives through dialogue, sold for Loner reputation, so joining one side does not lock out the other side's gear.
 
 ## Core Invariants
 
@@ -52,7 +52,7 @@ The mod creates an NPC, copies the vanilla Barman NPC data, applies a custom spr
 
 ## Compatibility
 
-The merchant holds 156 items and the two smugglers 75 (Green Army) and 72 (Crimson). All IDs exist in Steam build `27653889` (Game 1.5.2). Earlier static inspection confirmed the original 133 catalog item IDs in Game 1.4.6, Mod API 3, Steam build `26249078`. The restoration gives the custom trader the documented Loner faction. `NpcCopy` alone creates the merchant, as Mod API 3 requires; an earlier added `NpcCreate` call was a regression and has been removed. A user reported success on ZERO Sievert 1.2.70, but that is not a maintainer Windows runtime verification. See [docs/compatibility.md](docs/compatibility.md).
+The merchant holds 156 items plus 75 Green Army and 72 Crimson exclusives. All IDs exist in Steam build `27653889` (Game 1.5.2). Earlier static inspection confirmed the original 133 catalog item IDs in Game 1.4.6, Mod API 3, Steam build `26249078`. The restoration gives the custom trader the documented Loner faction. `NpcCopy` alone creates the merchant, as Mod API 3 requires; an earlier added `NpcCreate` call was a regression and has been removed. A user reported success on ZERO Sievert 1.2.70, but that is not a maintainer Windows runtime verification. See [docs/compatibility.md](docs/compatibility.md).
 
 ## Current Milestone
 

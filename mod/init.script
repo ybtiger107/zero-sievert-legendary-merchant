@@ -4,8 +4,8 @@ ScriptExecute("scripts/npcs.script");
 -- Create Legendary Merchant trades
 ScriptExecute("scripts/trades.script");
 
--- Create smugglers for faction-locked gear
-ScriptExecute("scripts/smugglers.script");
+-- Create the merchant's faction stock
+ScriptExecute("scripts/faction_stock.script");
 
 -- Create Legendary Merchant quests
 ScriptExecute("scripts/quests.script");
@@ -13,9 +13,28 @@ ScriptExecute("scripts/quests.script");
 
 -- Hub Changes
 EventAssignFunction("enter_hub",func() {
-	NpcSpawn("LM",720,1290)
+	let main = NpcSpawn("LM",720,1290);
 	NpcSetSpeaker("LM","LM_speaker");
 	NpcSetTraderId("LM","LM_trader");
-	NpcSpawn("LM_smuggler_green",690,1290)
-	NpcSpawn("LM_smuggler_crimson",660,1300)
+
+	-- The other two stocks wait inside the solid block east of the tracks,
+	-- kept awake so their stock loads. See scripts/faction_stock.script.
+	let green = NpcSpawn("LM_green",1300,1400);
+	let crimson = NpcSpawn("LM_crimson",1340,1400);
+	if (main == undefined or green == undefined or crimson == undefined) {
+		return;
+	}
+	NpcKeepActive(green,true);
+	NpcKeepActive(crimson,true);
+	NpcKeepActive(main,true);
+
+	main.lm_3472098846_main = main;
+	main.lm_3472098846_green = green;
+	main.lm_3472098846_crimson = crimson;
+	green.lm_3472098846_main = main;
+	green.lm_3472098846_green = green;
+	green.lm_3472098846_crimson = crimson;
+	crimson.lm_3472098846_main = main;
+	crimson.lm_3472098846_green = green;
+	crimson.lm_3472098846_crimson = crimson;
 });
