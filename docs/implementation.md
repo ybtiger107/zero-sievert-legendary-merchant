@@ -66,3 +66,19 @@ All referenced vanilla item IDs were found in the captured current static game d
 - `quests.script` remains an empty placeholder.
 - Repeated hub entry relies on engine spawn semantics; duplicate handling is not explicit.
 - Catalog maintenance is manual and tightly coupled to vanilla IDs.
+
+## Catalog Selection (2026-12-31, Game 1.5.2)
+
+Rule: add combat gear from game updates only when no vanilla trader sells it and it otherwise needs repeated boss, hostile-faction, event, or airdrop farming. Consumables, luxury trade goods, books, quest items, and gear already sold by vanilla traders stay out. Gates follow comparable existing entries. Vanilla prices are unchanged.
+
+| Reputation | Added items |
+| --- | --- |
+| 600 | `grenade_chemical` |
+| 700 | `armor_ghillie`, `mod_silencer_762x51_ghillie`, `ammo_12x70_buckshot_ap`, `ammo_545x39_bp` |
+| 800 | `ppsh_41_rot`, `hunt12` |
+| 850 | `armor_rotking` |
+| 900 | `armor_horizon`, `armor_boss_condo`, `val_heavy`, `mod_val_heavy_handguard_tactical`, `mod_m1a_handguard_ghillie` |
+| 950 | `fn2000`, `ak_74_voss`, and the FN2000 stocks (`skeleton`, `tan`, `exo`) and handguards (`heatsink`, `emitter`, `tactical`) |
+| 1000 | `armor_horizon_boss`, `nw_krampus_gift` |
+
+Official patch notes date most of these to the Armoury (2025-09), Rotking (2025-11), Phantom (2026-06), and Nuclear Winter (2026-12) updates. The Dvornik items (`hunt12`, `armor_boss_condo`) are not named in the notes; treating them as recent additions is an inference. Static checks only; the new entries have not been runtime-tested.
