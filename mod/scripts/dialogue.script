@@ -131,10 +131,12 @@ ScriptExpose("LegendaryMerchant3472098846HandOverCigarettes",func() {
 			update_greeting(player.lm_3472098846_talked_to);
 		}
 	}
-	-- Open the jobs again: the title shows the new reputation, the tile what is
-	-- left, and the next stack can be handed over at once.
-	let open_jobs = ScriptGet("LegendaryMerchant3472098846OpenJobs");
-	open_jobs();
+	-- Open the jobs again only while another stack can be handed over. The title
+	-- shows the new reputation, the tile what is left. Otherwise it stays closed.
+	if (InventoryItemCount("blue_cigarettes") >= 5 and FactionGetRep("Legendary Merchant") < 1000) {
+		let open_jobs = ScriptGet("LegendaryMerchant3472098846OpenJobs");
+		open_jobs();
+	}
 });
 
 -- Greeting beside the choices: a line for the reputation tier and the value.
