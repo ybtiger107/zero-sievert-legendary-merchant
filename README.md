@@ -52,7 +52,7 @@ The mod creates an NPC, copies the vanilla Barman NPC data, applies a custom spr
 
 ## In-game language support
 
-The merchant, stock labels, dialogue, reputation tiers and repeatable cigarette job use the game language. After changing languages, reload the mods or restart the game to rebuild the registered dialogue and NPC names. Faction IDs and saved reputation stay unchanged. API 5 loads the 14 catalogs in [mod/lang](mod/lang), with English fallback. This translation update has been checked statically on build 27653889. In-game rendering is pending.
+The merchant, stock labels, dialogue, reputation tiers and repeatable cigarette job use the game language. After changing languages, reload the mods or restart the game to rebuild the registered dialogue and NPC names. Faction IDs and saved reputation stay unchanged. API 5 loads the 14 catalogs in [mod/lang](mod/lang), with English fallback. Version 2.0.2 includes these translations. The catalogs passed static checks and the maintainer confirmed in-game localization on ZERO Sievert 1.5.2.
 
 ## Compatibility
 
