@@ -19,7 +19,7 @@ Static audit snapshot: 2026-10-06, re-audited 2026-10-28. No maintainer Windows 
 
 ## Compatibility Restoration Changes
 
-- Added `NpcCreate("LM")` before copying `barman` (`adefc59`). This was a regression and was removed on 2026-10-28 (see LM-2).
+- Added `NpcCreate("LM")` before copying `barman` (`d61cd53`). This was a regression and was removed on 2026-10-28 (see LM-2).
 - Assigned `LM_trader` to `Loners`, restoring the intended reputation model for all existing gates without changing quantities or thresholds.
 - Removed orphaned `q1`; it had no name, description, reward, trade requirement, or reference outside its speaker attachment.
 
@@ -62,7 +62,7 @@ A user comment dated 2026-06-04 PDT reported the mod working on ZERO Sievert 1.2
 | ID | Severity | Location | Finding | Origin | Status |
 | --- | --- | --- | --- | --- | --- |
 | LM-1 | P2 | `mod/meta.ini` | `workshop_id` was missing. The official "Updating Workshop Mods" page requires it to update an existing item, so the next upload could have created a duplicate Workshop item. | Published | Fixed (`workshop_id=3472098846`, CRLF preserved) |
-| LM-2 | P1 | `mod/scripts/npcs.script:18` | The restoration added `NpcCreate("LM")` before `NpcCopy("LM","barman")`. Mod API 3 states that the `NpcCopy` destination ID must be new and that `NpcCopy` creates the definition. Both builds' runtimes contain the error text " already has an NPC with the ID ", so the copy would likely fail and leave `LM` as a `loner_novice` clone. The published author had commented this call out. | Restoration (`adefc59`) | Fixed: `NpcCopy` alone creates `LM`, as published |
+| LM-2 | P1 | `mod/scripts/npcs.script:18` | The restoration added `NpcCreate("LM")` before `NpcCopy("LM","barman")`. Mod API 3 states that the `NpcCopy` destination ID must be new and that `NpcCopy` creates the definition. Both builds' runtimes contain the error text " already has an NPC with the ID ", so the copy would likely fail and leave `LM` as a `loner_novice` clone. The published author had commented this call out. | Restoration (`d61cd53`) | Fixed: `NpcCopy` alone creates `LM`, as published |
 | LM-3 | P2 | `mod/init.script:12-16` | `NpcSpawn` runs on every `enter_hub` (new game, load, raid return) with no duplicate guard. A new Hub room probably prevents duplicates, but this is unverified. | Published | Open: issue #1 |
 | LM-4 | P2 | NPC template `barman` | The copied NPC's behavior under the October AI rewrite is untested. | External change | Open: issue #1 |
 | LM-5 | P3 | `mod/scripts/npcs.script:30` | `TraderSetMoney(..., true)` passes a Boolean where the documentation specifies a Real (its example also passes `true`). | Published | Open: runtime check |
@@ -78,8 +78,8 @@ Upload metadata: `workshop_id=3472098846` is present. `author_id` is absent, as 
 
 Build `26535665` ran on Windows. The runtime probe returned game `1.4.13` and Mod API `3`. Bundled docs still label themselves Game 1.4.6 / Mod API 3. Build 26249078 was compared through the prior audit findings; its binaries and reference data were unavailable.
 
-- Exact `2fa8d1b` failed at mod startup and disabled game entry. `__MODS_TraderSetFaction` rejected `Loners`, which is present in the active save's faction table and Barman data.
-- `1951548` passes `Loners` to `TraderCreate` as in bundled Example 15. Exact standalone startup, fresh-save Hub entry, and saving passed; the resulting `LM_trader` held all 133 stock entries. The generic static checker passed. The catalog, reputation thresholds and values are unchanged.
+- Exact `3d2084a` failed at mod startup and disabled game entry. `__MODS_TraderSetFaction` rejected `Loners`, which is present in the active save's faction table and Barman data.
+- `afee206` passes `Loners` to `TraderCreate` as in bundled Example 15. Exact standalone startup, fresh-save Hub entry, and saving passed; the resulting `LM_trader` held all 133 stock entries. The generic static checker passed. The catalog, reputation thresholds and values are unchanged.
 - NPC interaction, buying/selling, reputation gates, re-entry duplication, and legacy `q1` coverage remain open under issue #1.
 
 Readiness: READY FOR RUNTIME TESTING. The startup blocker was corrected.
