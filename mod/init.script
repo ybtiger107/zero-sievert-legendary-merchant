@@ -1,3 +1,5 @@
+ScriptExecute("scripts/languages.script");
+
 -- Create the merchant's own reputation. Runs first: the traders belong to it.
 ScriptExecute("scripts/reputation.script");
 

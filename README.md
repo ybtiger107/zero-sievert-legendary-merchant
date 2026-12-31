@@ -50,9 +50,13 @@ The mod creates an NPC, copies the vanilla Barman NPC data, applies a custom spr
 - The catalog requires manual maintenance as vanilla content changes.
 - Public reports include the mod not appearing, inability to interact, and a cross-mod `s_numbers` sprite error; causes are not fully established.
 
+## In-game language support
+
+The merchant, stock labels, dialogue, reputation tiers and repeatable cigarette job use the game language. After changing languages, reload the mods or restart the game to rebuild the registered dialogue and NPC names. Faction IDs and saved reputation stay unchanged. API 5 loads the 14 catalogs in [mod/lang](mod/lang), with English fallback. This translation update has been checked statically on build 27653889. In-game rendering is pending.
+
 ## Compatibility
 
-The merchant holds 156 items plus 75 Green Army and 72 Crimson exclusives. All IDs exist in Steam build `27653889` (Game 1.5.2). Earlier static inspection confirmed the original 133 catalog item IDs in Game 1.4.6, Mod API 3, Steam build `26249078`. The restoration gives the custom trader the documented Loner faction. `NpcCopy` alone creates the merchant, as Mod API 3 requires; an earlier added `NpcCreate` call was a regression and has been removed. A user reported success on ZERO Sievert 1.2.70, but that is not a maintainer Windows runtime verification. See [docs/compatibility.md](docs/compatibility.md).
+The merchant holds 156 items plus 75 Green Army and 72 Crimson exclusives. All IDs exist in Steam build `27653889` (Game 1.5.2). Earlier static inspection confirmed the original 133 catalog item IDs in Game 1.4.6, Mod API 3, Steam build `26249078`. The three traders now share the merchant's own reputation. `NpcCopy` alone creates the merchant, as Mod API 3 requires; an earlier added `NpcCreate` call was a regression and has been removed. A user reported success on ZERO Sievert 1.2.70, but that is not a maintainer Windows runtime verification. See [docs/compatibility.md](docs/compatibility.md).
 
 ## Current Milestone
 

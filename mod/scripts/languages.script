@@ -1,0 +1,15 @@
+-- Mod API 5 uses English as the fallback for missing rows.
+LanguageAddStrings("english","lang/english.csv");
+LanguageAddStrings("spanish_es","lang/spanish_es.csv");
+LanguageAddStrings("spanish_latam","lang/spanish_latam.csv");
+LanguageAddStrings("pt_br","lang/pt_br.csv");
+LanguageAddStrings("german","lang/german.csv");
+LanguageAddStrings("chinese_simplified","lang/chinese_simplified.csv");
+LanguageAddStrings("chinese_traditional","lang/chinese_traditional.csv");
+LanguageAddStrings("japanese","lang/japanese.csv");
+LanguageAddStrings("korean","lang/korean.csv");
+LanguageAddStrings("french","lang/french.csv");
+LanguageAddStrings("italian","lang/italian.csv");
+LanguageAddStrings("russian","lang/russian.csv");
+LanguageAddStrings("turkish","lang/turkish.csv");
+LanguageAddStrings("polish","lang/polish.csv");

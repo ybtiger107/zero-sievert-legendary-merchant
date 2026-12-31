@@ -35,7 +35,7 @@ TraderCreate("LM_green_trader","Legendary Merchant");
 TraderSetFormatPages("LM_green_trader",true);
 TraderSetMoney("LM_green_trader",true);
 NpcSetTraderId("LM_green","LM_green_trader");
-NpcSetName("LM_green","Legendary Merchant (Green Army)");
+NpcSetName("LM_green",Translate("lm3472098846.name") + " (" + Translate("lm3472098846.green") + ")");
 
 -- Equipment
 TraderAddItem("LM_green_trader","armor_faction1_standard_0",5,0)
@@ -141,7 +141,7 @@ TraderCreate("LM_crimson_trader","Legendary Merchant");
 TraderSetFormatPages("LM_crimson_trader",true);
 TraderSetMoney("LM_crimson_trader",true);
 NpcSetTraderId("LM_crimson","LM_crimson_trader");
-NpcSetName("LM_crimson","Legendary Merchant (Crimson)");
+NpcSetName("LM_crimson",Translate("lm3472098846.name") + " (" + Translate("lm3472098846.crimson") + ")");
 
 -- Equipment
 TraderAddItem("LM_crimson_trader","armor_faction2_standard_0",5,0)

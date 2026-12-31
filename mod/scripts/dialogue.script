@@ -8,25 +8,25 @@
 let create_speaker = func(speaker_id,stock_name) {
 	SpeakerCreate(speaker_id);
 	SpeakerSetMoves(speaker_id,false);
-	SpeakerAddHello(speaker_id,"I don't know you yet, hunter.");
-	SpeakerAddDialogueChoice(speaker_id,DIALOGUE_TYPE_trade,"Trade - " + stock_name);
-	SpeakerAddDialogueAction(speaker_id,"Any work for me?",func(_npc) {
+	SpeakerAddHello(speaker_id,Translate("lm3472098846.first"));
+	SpeakerAddDialogueChoice(speaker_id,DIALOGUE_TYPE_trade,Translate("lm3472098846.trade") + " - " + stock_name);
+	SpeakerAddDialogueAction(speaker_id,Translate("lm3472098846.work"),func(_npc) {
 		let open_jobs = ScriptGet("LegendaryMerchant3472098846OpenJobs");
 		open_jobs();
 	});
-	SpeakerAddDialogueAction(speaker_id,"Show me other gear.",func(_npc) {
+	SpeakerAddDialogueAction(speaker_id,Translate("lm3472098846.gear"),func(_npc) {
 		let open_stocks = ScriptGet("LegendaryMerchant3472098846OpenStocks");
 		open_stocks();
 	});
-	SpeakerAddDialogueChoice(speaker_id,DIALOGUE_TYPE_question,"I have some questions.");
-	SpeakerAddDialogueChoice(speaker_id,DIALOGUE_TYPE_back,"Bye.");
-	SpeakerAddQuestion(speaker_id,"Who are you exactly?","I am a legendary hunter. But I have accumulated too many rubles and items, so I came out to sell them. I never deal with ordinary items, but with very rare items.");
-	SpeakerAddQuestion(speaker_id,"How do I earn your trust?","Trade with me and finish quests for anyone in the bunker, daily ones most of all, and word gets around. The better I know you, the rarer the gear I bring out. And by the way, I like blue cigarettes. Bring me a full stack, as often as you like.");
-	SpeakerAddQuestion(speaker_id,"Where did you get faction gear?","Crates go missing from Green Army and Crimson depots, and I find them. Handy if you signed up with the other side. I only care how well I know you.");
+	SpeakerAddDialogueChoice(speaker_id,DIALOGUE_TYPE_question,Translate("lm3472098846.questions"));
+	SpeakerAddDialogueChoice(speaker_id,DIALOGUE_TYPE_back,Translate("lm3472098846.bye"));
+	SpeakerAddQuestion(speaker_id,Translate("lm3472098846.who"),Translate("lm3472098846.who_a"));
+	SpeakerAddQuestion(speaker_id,Translate("lm3472098846.trust"),Translate("lm3472098846.trust_a"));
+	SpeakerAddQuestion(speaker_id,Translate("lm3472098846.source"),Translate("lm3472098846.source_a"));
 };
-create_speaker("LM_speaker","Legendary");
-create_speaker("LM_green_speaker","Green Army");
-create_speaker("LM_crimson_speaker","Crimson");
+create_speaker("LM_speaker",Translate("lm3472098846.legendary"));
+create_speaker("LM_green_speaker",Translate("lm3472098846.green"));
+create_speaker("LM_crimson_speaker",Translate("lm3472098846.crimson"));
 
 -- Tiles for the stock choice, also worn by the merchant while that stock is
 -- out (faction_stock.script): faction Cyclops with the crystal backpack, like the
@@ -42,11 +42,11 @@ ScriptExpose("LegendaryMerchant3472098846OpenStocks",func() {
 	}
 	let stock = player.lm_3472098846_stock;
 	PickerOpen({
-		title : "What should I put out?",
+		title : Translate("lm3472098846.choose"),
 		tiles : [
-			{ id : "main", name : "Legendary", sprite : "s_hunter_cyclops_idle", locked : stock == "main" },
-			{ id : "green", name : "Green Army", sprite : "lm_stock_green", locked : stock == "green" },
-			{ id : "crimson", name : "Crimson", sprite : "lm_stock_crimson", locked : stock == "crimson" }
+			{ id : "main", name : Translate("lm3472098846.legendary"), sprite : "s_hunter_cyclops_idle", locked : stock == "main" },
+			{ id : "green", name : Translate("lm3472098846.green"), sprite : "lm_stock_green", locked : stock == "green" },
+			{ id : "crimson", name : Translate("lm3472098846.crimson"), sprite : "lm_stock_crimson", locked : stock == "crimson" }
 		],
 		on_pick : func(tile_id,tab_id,coat_id) {
 			let player = GetInstanceOfObject("obj_player");
@@ -68,12 +68,12 @@ ScriptExpose("LegendaryMerchant3472098846OpenJobs",func() {
 	let count = InventoryItemCount("blue_cigarettes");
 	let reputation = Floor(FactionGetRep("Legendary Merchant"));
 	let full = reputation >= 1000;
-	let tile_name = "Wilfon Cigarettes " + String(count) + " / 5";
+	let tile_name = Translate("lm3472098846.cigarettes") + " " + String(count) + " / 5";
 	if (full) {
-		tile_name = "Reputation is full";
+		tile_name = Translate("lm3472098846.full");
 	}
 	PickerOpen({
-		title : "5 from your bag: +75 reputation (" + String(reputation) + " / 1000)",
+		title : Translate("lm3472098846.job") + " (" + String(reputation) + " / 1000)",
 		tiles : [
 			{ id : "cigarettes", name : tile_name, sprite : "s_item_cigarettes_blue", locked : count < 5 or full }
 		],
@@ -116,7 +116,7 @@ ScriptExpose("LegendaryMerchant3472098846HandOverCigarettes",func() {
 		if (taken > 0) {
 			InventoryAdd({ item : "blue_cigarettes", quantity : taken });
 		}
-		ShowMessage("I need five blue cigarettes from your bag.");
+		ShowMessage(Translate("lm3472098846.missing"));
 		return;
 	}
 	if (taken > 5) {
@@ -144,19 +144,19 @@ ScriptExpose("LegendaryMerchant3472098846HandOverCigarettes",func() {
 -- when it is created, so the copies (text_hello) are changed as well.
 ScriptExpose("LegendaryMerchant3472098846UpdateGreeting",func(npc) {
 	let reputation = Floor(FactionGetRep("Legendary Merchant"));
-	let line = "I don't know you yet, hunter. Buy something, or bring me blue cigarettes.";
+	let line = Translate("lm3472098846.low");
 	if (reputation >= 200) {
-		line = "You again. Good. I kept a few things aside.";
+		line = Translate("lm3472098846.medium");
 	}
 	if (reputation >= 600) {
-		line = "Few hunters get to see this shelf.";
+		line = Translate("lm3472098846.high");
 	}
 	if (reputation >= 1000) {
-		line = "For you, my friend, everything I have.";
+		line = Translate("lm3472098846.max");
 	}
 	line = line + "
 
-Reputation: " + String(reputation) + " / 1000";
+" + Translate("lm3472098846.rep") + " " + String(reputation) + " / 1000";
 	let npcs = [npc.lm_3472098846_main, npc.lm_3472098846_green, npc.lm_3472098846_crimson];
 	let speakers = ["LM_speaker", "LM_green_speaker", "LM_crimson_speaker"];
 	let i = 0;

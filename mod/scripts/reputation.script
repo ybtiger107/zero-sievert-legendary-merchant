@@ -23,7 +23,7 @@ ScriptExpose("LegendaryMerchant3472098846LoadReputation",func() {
 	}
 	if (FactionExists("Legendary Merchant") == false) {
 		FactionCreate("Legendary Merchant");
-		FactionSetName("Legendary Merchant","Legendary Merchant");
+		FactionSetName("Legendary Merchant",Translate("lm3472098846.name"));
 	}
 	FactionSetRelationship("Legendary Merchant","Player",Clamp(state.value,0,1000));
 	-- New factions start hostile to everyone. Keep the other people of the Hub
