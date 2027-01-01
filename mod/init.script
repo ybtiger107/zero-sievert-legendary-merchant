@@ -28,10 +28,12 @@ EventAssignFunction("enter_hub",func() {
 	NpcSetSpeaker("LM","LM_speaker");
 	NpcSetTraderId("LM","LM_trader");
 
-	-- The other two stocks wait inside the solid block east of the tracks,
-	-- kept awake so their stock loads. See scripts/faction_stock.script.
-	let green = NpcSpawn("LM_green",1300,1400);
-	let crimson = NpcSpawn("LM_crimson",1340,1400);
+	-- The other two stocks wait inside the solid block east of the tracks. The
+	-- game puts NPCs more than 480 x 270 pixels from the view to sleep, and a
+	-- co-op guest cannot use NpcKeepActive, so they wait close enough to be awake
+	-- whenever the player stands at the merchant. See scripts/faction_stock.script.
+	let green = NpcSpawn("LM_green",1050,1400);
+	let crimson = NpcSpawn("LM_crimson",1090,1400);
 	if (main == undefined or green == undefined or crimson == undefined) {
 		return;
 	}

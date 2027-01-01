@@ -10,7 +10,10 @@
 -- own reputation, so joining a side does not lock out the other side's gear.
 -- This file must run after npcs.script, which creates LM.
 
--- Move the chosen merchant to the visible spot and the current one away.
+-- Move the chosen merchant to the visible spot and the current one away. In co-op
+-- every player has their own copies of NPCs that talk, and the game does not sync
+-- them, so each player picks a stock for themselves. NpcTeleport works on the host
+-- only, so the position is set directly, for the host and in solo play as well.
 ScriptExpose("LegendaryMerchant3472098846ShowStock",func(_npc,stock) {
 	let next = _npc.lm_3472098846_main;
 	if (stock == "green") {
@@ -22,9 +25,17 @@ ScriptExpose("LegendaryMerchant3472098846ShowStock",func(_npc,stock) {
 	if (next == undefined) {
 		return;
 	}
-	if (NpcTeleport(next,720,1290)) {
-		NpcTeleport(_npc,1300,1400);
+	if (InstanceExists(next) == false) {
+		return;
 	}
+	next.x = 720;
+	next.y = 1290;
+	next.xprevious = 720;
+	next.yprevious = 1290;
+	_npc.x = 1050;
+	_npc.y = 1400;
+	_npc.xprevious = 1050;
+	_npc.yprevious = 1400;
 });
 
 -- Green Army stock
