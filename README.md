@@ -1,75 +1,95 @@
 # Legendary Merchant
 
-## Concept
+A mod for **ZERO Sievert**.
 
-Provide a reputation-gated merchant who makes rare, faction, boss, and event equipment purchasable without repetitive target farming.
+**[Subscribe on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3472098846)** · [简体中文](#简体中文) · [한국어](#한국어)
 
-## Sales Points
+**Meet the Legendary Merchant, a retired hunter who sells rare gear to people he trusts.** No more grinding Lazar 1,000 times for that one elite AR-15 grip.
 
-- Converts luck-heavy rare-item grinding into a money-and-reputation progression path.
-- Offers a broad late-game catalog in one discoverable location.
-- Keeps powerful items expensive and gated rather than giving them away.
+- **304 items**: boss, event and top-tier gear, plus what only the Green Army and Crimson traders sell.
+- **Both factions' gear**, whichever side you joined.
+- **His own reputation**, from 0 to 1000. The more he trusts you, the better the gear.
+- All 14 game languages.
 
-## Intended Player Experience
+![Where to find the merchant](https://raw.githubusercontent.com/ybtiger107/zero-sievert-gpu-mining/main/docs/images/legendary-merchant/location.gif)
 
-Players meet an exceptional retired hunter near the Conductor, build a reputation with the hunter through trade and quests, and gradually unlock hard-to-find equipment. The merchant should reduce meaningless repetition without erasing progression.
+## Quick start
 
-## Gameplay / Functional Loop
+1. Go **outside the bunker, near the Conductor**. The quickest way is **Teleport to NPC** and **Conductor**.
+2. Pick a collection with *Show me other gear.*
+3. Talk to him again to trade.
+4. His greeting shows your reputation. Raise it to unlock more.
 
-1. Find the merchant outside the bunker near the Conductor.
-2. Raise the merchant's own reputation, from 0, by trading with him, finishing quests, or bringing him stacks of blue cigarettes, a job that can be repeated without limit.
-3. Spend rubles on increasingly rare items as reputation gates are met.
-4. Use the catalog as an alternative to repeated boss or faction farming.
+![The three collections](https://raw.githubusercontent.com/ybtiger107/zero-sievert-gpu-mining/main/docs/images/legendary-merchant/collections.gif)
 
-## Core Features
+| Collection | Items | What is in it |
+| --- | --- | --- |
+| **Legendary** | 157 | Boss, event and top-tier weapons, armor, ammo, attachments and keys |
+| **Green Army** | 75 | Gear that only the Green Army trader sells |
+| **Crimson** | 72 | Gear that only the Crimson trader sells |
 
-- Custom merchant NPC, dialogue, sprite, and trader inventory.
-- Large catalog of keys, armor, backpacks, ammunition, weapons, magazines, attachments, and grenades.
-- Reputation requirements per item and selected value adjustments.
-- The merchant can put out Green Army or Crimson Corporation exclusives through dialogue, so joining one side does not lock out the other side's gear.
+![What unlocks at which reputation](https://raw.githubusercontent.com/ybtiger107/zero-sievert-gpu-mining/main/docs/images/legendary-merchant/unlock.png)
 
-## Core Invariants
+The fastest way to raise his reputation is to bring him blue Wilfon cigarettes: ask *Any work for me?*
 
-- The merchant provides an alternate acquisition route for rare items, not free access.
-- Stronger and rarer items remain meaningfully gated by price and reputation.
-- The merchant remains accessible near the Conductor, outside the bunker interior.
-- Ordinary vanilla progression remains useful because every finished quest also raises the merchant's reputation.
-- Catalog changes are balance/content decisions; accidental omissions or stale IDs are not product requirements.
+Needs ZERO Sievert 1.5 or newer, tested on 1.5.2. The [full item list](https://steamcommunity.com/workshop/filedetails/discussion/3472098846/594022118134383663/) and the FAQ are on the Workshop.
 
-## Balance and Progression
+## 简体中文
 
-The historical promise is “more reasonable and balanced prices,” not universally cheap items. Current reputation gates range from zero for a basic consumable to 1,000 for exceptional items. Several event-item base values are deliberately adjusted. The 2026-12-31 overhaul replaced the published gates with a 0 to 1,000 scale of the merchant's own reputation, set by each item's role and performance. Stock quantities are unchanged.
+**传奇商人**
 
-## Current Implementation Summary
+传奇商人是一位退休猎人，只把稀有装备卖给他信任的人。
 
-The mod creates an NPC, copies the vanilla Barman NPC data, applies a custom sprite and dialogue, creates `LM_trader` in a faction of its own, populates its stock, and spawns `LM` from the `enter_hub` hook. See [docs/implementation.md](docs/implementation.md).
+- <b>304 种物品</b>：首领、活动和顶级装备，以及只有绿军和深红商人才卖的装备。
+- 无论你加入哪一方，<b>两个阵营的装备</b>都能买到。
+- <b>独立的声望</b>，从 0 到 1000。他越信任你，装备就越好。
+- 支持游戏的全部 14 种语言。
 
-## Known Limitations
+### 快速上手
 
-- The game's reputation screen lists only its own factions, so the merchant's reputation is shown through his dialogue.
-- The catalog requires manual maintenance as vanilla content changes.
-- Public reports include the mod not appearing, inability to interact, and a cross-mod `s_numbers` sprite error; causes are not fully established.
+1. 商人在<b>地堡外的列车长附近</b>。最快的办法是在「<b>传送到NPC</b>」里选「<b>列车长</b>」。
+2. 与商人对话，选「<i>让我看看别的装备。</i>」切换装备系列。
+3. 再次与他对话即可交易。
+4. 他的问候语会显示你的声望。提高声望可以解锁更多物品。
 
-## In-game language support
+需要 ZERO Sievert 1.5 或更高版本，已在 1.5.2 上测试。
 
-The merchant, stock labels, dialogue, reputation tiers and repeatable cigarette job use the game language. After changing languages, reload the mods or restart the game to rebuild the registered dialogue and NPC names. Faction IDs and saved reputation stay unchanged. API 5 loads the 14 catalogs in [mod/lang](mod/lang), with English fallback. Version 2.0.2 includes these translations. The catalogs passed static checks and the maintainer confirmed in-game localization on ZERO Sievert 1.5.2.
+**[在 Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3472098846)**
 
-## Compatibility
+## 한국어
 
-The merchant holds 157 items plus 75 Green Army and 72 Crimson exclusives. All IDs exist in Steam build `27653889` (Game 1.5.2). Earlier static inspection confirmed the original 133 catalog item IDs in Game 1.4.6, Mod API 3, Steam build `26249078`. The three traders now share the merchant's own reputation. `NpcCopy` alone creates the merchant, as Mod API 3 requires; an earlier added `NpcCreate` call was a regression and has been removed. A user reported success on ZERO Sievert 1.2.70, but that is not a maintainer Windows runtime verification. See [docs/compatibility.md](docs/compatibility.md).
+**전설의 상인**
 
-## Current Milestone
+전설의 상인은 은퇴한 사냥꾼입니다. 믿을 만한 사람에게만 희귀 장비를 팝니다.
 
-**Compatibility Restoration** — restore the intended published behavior on the current ZERO Sievert version before redesigning or expanding features.
+- 보스 드롭부터 이벤트 장비, 최상급 장비, 녹색군·크림슨 상인 전용 장비까지 <b>총 304종</b>
+- 어느 진영에 가입해도 <b>양쪽 진영 장비를 모두</b> 살 수 있습니다.
+- <b>상인 전용 평판</b> 0~1,000. 평판이 높을수록 더 좋은 장비가 해금됩니다.
+- 게임 내 14개 언어 모두 지원
 
-## Future Direction
+### 빠른 시작
 
-- **Compatibility Hardening:** verify loading, interaction, spawn behavior, reputation gates, catalog entries, and mixed-mod load orders on Windows.
-- **Feature Evolution:** expanded quests and new catalog items remain possible future ideas, not current requirements.
+1. 상인은 <b>벙커 밖 기관사 근처</b>에 있습니다. <b>NPC에게 텔레포트</b> 메뉴에서 <b>기관사</b>를 선택하면 가장 빠릅니다.
+2. 상인에게 말을 걸어 <i>“다른 장비도 보여 주세요.”</i>를 선택하고 장비 종류를 고르세요.
+3. 상인에게 다시 말을 걸면 거래할 수 있습니다.
+4. 인사말에서 현재 평판을 확인하세요. 평판이 오르면 더 많은 장비가 해금됩니다.
 
-## Steam Workshop
+ZERO Sievert 1.5 이상이 필요합니다. 1.5.2에서 테스트했습니다.
 
-- Workshop ID: `3472098846`
-- [Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3472098846)
-- [Immutable Workshop snapshot](docs/reference/workshop/2026-10-06/metadata.md)
-- [Workshop documentation index](WORKSHOP.md)
+**[Steam 창작마당에서 구독](https://steamcommunity.com/sharedfiles/filedetails/?id=3472098846)**
+
+## In this repository
+
+| Path | Content |
+| --- | --- |
+| `mod/` | The mod as the game loads it |
+| [docs/design.md](docs/design.md) | Design and rules of the mod |
+| [docs/implementation.md](docs/implementation.md) | How it works |
+| [docs/compatibility.md](docs/compatibility.md) | Checks against game versions |
+| [WORKSHOP.md](WORKSHOP.md) | Workshop records |
+
+## My other mods
+
+- [GPU Mining System](https://github.com/ybtiger107/zero-sievert-gpu-mining): build a mining rig and earn Bitcoin while you play
+- [Semi-Barret](https://github.com/ybtiger107/zero-sievert-semi-barret): makes the Barrett M82 (Carret N82) semi-automatic
+- [Smart Camera Rotation](https://github.com/ybtiger107/duckov-smart-camera-rotation): a camera mod for Escape from Duckov
