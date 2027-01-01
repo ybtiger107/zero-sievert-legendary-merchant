@@ -151,6 +151,8 @@ TraderAddItem("LM_trader","mod_m1a_handguard_ghillie",5,650)
 TraderAddItem("LM_trader","mod_fn2000_handguard_heatsink",5,650)
 TraderAddItem("LM_trader","mod_fn2000_handguard_emitter",5,650)
 TraderAddItem("LM_trader","mod_fn2000_handguard_tactical",5,650)
+--The game has no other source for this one: no loot list and no trader has it.
+TraderAddItem("LM_trader","mod_pistol_50bmg_handguard",5,750)
 
 TraderAddItem("LM_trader","mod_famas_grip_2",5,250)
 TraderAddItem("LM_trader","mod_ak74_grip_2_b",5,100)

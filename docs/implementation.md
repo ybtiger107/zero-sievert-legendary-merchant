@@ -105,7 +105,7 @@ Static checks and the layout simulation pass. NPC appearance, positions, dialogu
 - The engine uses the NPC's faction, not the trader's, for two things: trade reputation goes to the faction in the NPC definition, and shop locks compare against the faction of the NPC instance. The definition is `All Friend`, so trades no longer raise Loner reputation and a standing of 0 cannot make him hostile. The instance switches to `Legendary Merchant` only while his shop is open. This sets the undocumented instance variable `faction`.
 - The game's reputation screen has a fixed faction list, so the merchant's greeting shows the value.
 
-Gates (303 items) follow role and performance, not vanilla trader levels:
+Gates (304 items) follow role and performance, not vanilla trader levels:
 
 | Role | Measure |
 | --- | --- |
@@ -122,7 +122,9 @@ A part for one or two weapons opens at most 250 above its weapon, and parts of w
 
 | Reputation | 0-199 | 200-399 | 400-599 | 600-799 | 800-999 | 1000 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Items | 89 | 94 | 49 | 41 | 25 | 5 |
+| Items | 89 | 94 | 49 | 42 | 25 | 5 |
+
+`mod_pistol_50bmg_handguard` (2.0.4) has no stats but opens two attachment slots on the .50 BMG pistol. In game 1.5.2 it exists only in `w_mod.json`, in no loot list and at no trader. Its gate is 750, the lowest the rule above allows for a part of a 900 weapon.
 
 Static checks only; reputation gain, saving and slot separation are not runtime-tested.
 

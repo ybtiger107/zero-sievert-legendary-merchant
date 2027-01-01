@@ -56,7 +56,7 @@ The merchant, stock labels, dialogue, reputation tiers and repeatable cigarette 
 
 ## Compatibility
 
-The merchant holds 156 items plus 75 Green Army and 72 Crimson exclusives. All IDs exist in Steam build `27653889` (Game 1.5.2). Earlier static inspection confirmed the original 133 catalog item IDs in Game 1.4.6, Mod API 3, Steam build `26249078`. The three traders now share the merchant's own reputation. `NpcCopy` alone creates the merchant, as Mod API 3 requires; an earlier added `NpcCreate` call was a regression and has been removed. A user reported success on ZERO Sievert 1.2.70, but that is not a maintainer Windows runtime verification. See [docs/compatibility.md](docs/compatibility.md).
+The merchant holds 157 items plus 75 Green Army and 72 Crimson exclusives. All IDs exist in Steam build `27653889` (Game 1.5.2). Earlier static inspection confirmed the original 133 catalog item IDs in Game 1.4.6, Mod API 3, Steam build `26249078`. The three traders now share the merchant's own reputation. `NpcCopy` alone creates the merchant, as Mod API 3 requires; an earlier added `NpcCreate` call was a regression and has been removed. A user reported success on ZERO Sievert 1.2.70, but that is not a maintainer Windows runtime verification. See [docs/compatibility.md](docs/compatibility.md).
 
 ## Current Milestone
 
