@@ -84,8 +84,9 @@ ScriptExpose("LegendaryMerchant3472098846OpenJobs",func() {
 	});
 });
 
--- InventoryRemove takes whole stacks. Take a full stack if there is one, else
--- smaller stacks until there are five, and give back what is left over.
+-- InventoryRemove takes whole stacks. Take a stack of exactly five if there is
+-- one, else any stacks until there are five, and give back what is left over.
+-- Other mods can raise the stack limit, so one stack may hold more than five.
 ScriptExpose("LegendaryMerchant3472098846HandOverCigarettes",func() {
 	if (InventoryItemCount("blue_cigarettes") < 5) {
 		return;
@@ -105,9 +106,10 @@ ScriptExpose("LegendaryMerchant3472098846HandOverCigarettes",func() {
 	i = 0;
 	while (i < ArrayLength(items) and taken < 5) {
 		let loot = items[i];
-		if (loot.item == "blue_cigarettes" and loot.quantity < 5) {
+		if (loot.item == "blue_cigarettes") {
+			let quantity = loot.quantity;
 			if (InventoryRemove(loot)) {
-				taken += loot.quantity;
+				taken += quantity;
 			}
 		}
 		i += 1;
@@ -119,8 +121,12 @@ ScriptExpose("LegendaryMerchant3472098846HandOverCigarettes",func() {
 		ShowMessage(Translate("lm3472098846.missing"));
 		return;
 	}
-	if (taken > 5) {
-		InventoryAdd({ item : "blue_cigarettes", quantity : taken - 5 });
+	-- InventoryAdd cuts a stack down to the stack limit, so split what is left.
+	let left = taken - 5;
+	let limit = Max(ItemGetStackLimit("blue_cigarettes"),1);
+	while (left > 0) {
+		InventoryAdd({ item : "blue_cigarettes", quantity : Min(left,limit) });
+		left -= limit;
 	}
 	let add_reputation = ScriptGet("LegendaryMerchant3472098846AddReputation");
 	add_reputation(75);
